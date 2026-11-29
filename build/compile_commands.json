@@ -17,12 +17,12 @@
       "-std=c++20",
       "-c",
       "-o",
-      "obj/x64/Debug/Rythm_yeen/resource_dir.o",
+      "obj/x64/Debug/Rythm-Yeen/resource_dir.o",
       "src/resource_dir.h"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/src/resource_dir.h",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/Rythm_yeen/resource_dir.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/src/resource_dir.h",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/Rythm-Yeen/resource_dir.o"
   },
   {
     "arguments": [
@@ -42,12 +42,12 @@
       "-std=c++20",
       "-c",
       "-o",
-      "obj/x64/Debug/Rythm_yeen/structures.o",
+      "obj/x64/Debug/Rythm-Yeen/structures.o",
       "src/structures.h"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/src/structures.h",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/Rythm_yeen/structures.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/src/structures.h",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/Rythm-Yeen/structures.o"
   },
   {
     "arguments": [
@@ -67,12 +67,12 @@
       "-std=c++20",
       "-c",
       "-o",
-      "obj/x64/Debug/Rythm_yeen/main.o",
+      "obj/x64/Debug/Rythm-Yeen/main.o",
       "src/main.c"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/src/main.c",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/Rythm_yeen/main.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/src/main.c",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/Rythm-Yeen/main.o"
   },
   {
     "arguments": [
@@ -92,12 +92,37 @@
       "-std=c++20",
       "-c",
       "-o",
-      "obj/x64/Debug/Rythm_yeen/menu.o",
+      "obj/x64/Debug/Rythm-Yeen/menu.o",
       "src/menu.c"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/src/menu.c",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/Rythm_yeen/menu.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/src/menu.c",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/Rythm-Yeen/menu.o"
+  },
+  {
+    "arguments": [
+      "g++",
+      "-MD",
+      "-MP",
+      "-DDEBUG",
+      "-DPLATFORM_DESKTOP",
+      "-DGRAPHICS_API_OPENGL_33",
+      "-D_WIN32",
+      "-Isrc",
+      "-Iinclude",
+      "-Ibuild/external/raylib-master/src",
+      "-m64",
+      "-Wshadow",
+      "-g",
+      "-std=c++20",
+      "-c",
+      "-o",
+      "obj/x64/Debug/Rythm-Yeen/test.o",
+      "src/test.c"
+    ],
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/src/test.c",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/Rythm-Yeen/test.o"
   },
   {
     "arguments": [
@@ -116,9 +141,9 @@
       "obj/x64/Debug/raylib/config.o",
       "build/external/raylib-master/src/config.h"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/config.h",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/config.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/config.h",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/config.o"
   },
   {
     "arguments": [
@@ -137,9 +162,9 @@
       "obj/x64/Debug/raylib/raylib.o",
       "build/external/raylib-master/src/raylib.h"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/raylib.h",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/raylib.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/raylib.h",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/raylib.o"
   },
   {
     "arguments": [
@@ -158,9 +183,9 @@
       "obj/x64/Debug/raylib/raymath.o",
       "build/external/raylib-master/src/raymath.h"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/raymath.h",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/raymath.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/raymath.h",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/raymath.o"
   },
   {
     "arguments": [
@@ -179,9 +204,9 @@
       "obj/x64/Debug/raylib/rcamera.o",
       "build/external/raylib-master/src/rcamera.h"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/rcamera.h",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/rcamera.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/rcamera.h",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/rcamera.o"
   },
   {
     "arguments": [
@@ -200,9 +225,9 @@
       "obj/x64/Debug/raylib/rgestures.o",
       "build/external/raylib-master/src/rgestures.h"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/rgestures.h",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/rgestures.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/rgestures.h",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/rgestures.o"
   },
   {
     "arguments": [
@@ -221,9 +246,9 @@
       "obj/x64/Debug/raylib/rlgl.o",
       "build/external/raylib-master/src/rlgl.h"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/rlgl.h",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/rlgl.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/rlgl.h",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/rlgl.o"
   },
   {
     "arguments": [
@@ -242,9 +267,9 @@
       "obj/x64/Debug/raylib/raudio.o",
       "build/external/raylib-master/src/raudio.c"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/raudio.c",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/raudio.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/raudio.c",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/raudio.o"
   },
   {
     "arguments": [
@@ -263,9 +288,9 @@
       "obj/x64/Debug/raylib/rcore.o",
       "build/external/raylib-master/src/rcore.c"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/rcore.c",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/rcore.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/rcore.c",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/rcore.o"
   },
   {
     "arguments": [
@@ -284,9 +309,9 @@
       "obj/x64/Debug/raylib/rglfw.o",
       "build/external/raylib-master/src/rglfw.c"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/rglfw.c",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/rglfw.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/rglfw.c",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/rglfw.o"
   },
   {
     "arguments": [
@@ -305,9 +330,9 @@
       "obj/x64/Debug/raylib/rmodels.o",
       "build/external/raylib-master/src/rmodels.c"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/rmodels.c",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/rmodels.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/rmodels.c",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/rmodels.o"
   },
   {
     "arguments": [
@@ -326,9 +351,9 @@
       "obj/x64/Debug/raylib/rshapes.o",
       "build/external/raylib-master/src/rshapes.c"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/rshapes.c",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/rshapes.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/rshapes.c",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/rshapes.o"
   },
   {
     "arguments": [
@@ -347,9 +372,9 @@
       "obj/x64/Debug/raylib/rtext.o",
       "build/external/raylib-master/src/rtext.c"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/rtext.c",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/rtext.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/rtext.c",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/rtext.o"
   },
   {
     "arguments": [
@@ -368,8 +393,8 @@
       "obj/x64/Debug/raylib/rtextures.o",
       "build/external/raylib-master/src/rtextures.c"
     ],
-    "directory": "D:/My Codes/Rythm_yeen/",
-    "file": "D:/My Codes/Rythm_yeen/build/external/raylib-master/src/rtextures.c",
-    "output": "D:/My Codes/Rythm_yeen/obj/x64/Debug/raylib/rtextures.o"
+    "directory": "C:/Users/User/Documents/GitHub/Rythm-Yeen/",
+    "file": "C:/Users/User/Documents/GitHub/Rythm-Yeen/build/external/raylib-master/src/rtextures.c",
+    "output": "C:/Users/User/Documents/GitHub/Rythm-Yeen/obj/x64/Debug/raylib/rtextures.o"
   },
 ]

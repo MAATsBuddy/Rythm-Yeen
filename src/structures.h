@@ -15,8 +15,8 @@ typedef struct Conductor {
 } Conductor;
 
 // Function declarations
-Conductor InitConductor(Conductor c, int bpm);
-void UpdateConductor(Conductor *c, float deltaTime, Music music);
+void UpdateTest(float *inputTimer, float dt, Conductor cond, int *response);
+void DrawTest(const Conductor cond, Music music, float inputTimer, float percentPlayed, int response);
 void DrawMenu();
 
 #endif // struct h
