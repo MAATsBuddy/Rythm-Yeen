@@ -1,6 +1,6 @@
 #include "raylib.h"
 #include "rlgl.h"
-#include "structures.h"
+#include "menu.h"
 
 #include <stdio.h>
 

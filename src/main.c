@@ -1,5 +1,6 @@
 #include "raylib.h"
-#include "structures.h"
+#include "menu.h"
+#include "rhythm.h"
 
 #include <stdio.h>
 #include <stdlib.h>

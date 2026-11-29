@@ -1,4 +1,4 @@
-#include "structures.h"
+#include "menu.h"
 
 static Rectangle QuitButton(void) {
     Rectangle button = {0};
