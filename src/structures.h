@@ -12,6 +12,8 @@ typedef struct Conductor {
     int beat;
     int lastBeat;
     bool nextBeat;
+    float inputDiff;
+    float nextBeatTime;
 } Conductor;
 
 typedef enum MenuAction {
@@ -20,7 +22,7 @@ typedef enum MenuAction {
 } MenuAction;
 
 // Function declarations
-void UpdateTest(float *inputTimer, float dt, Conductor cond, int *response);
+void UpdateTest(float *inputTimer, float dt, Conductor *cond, int *response);
 void DrawTest(const Conductor cond, Music music, float inputTimer, float percentPlayed, int response);
 void DrawMenu(void);
 MenuAction UpdateMenu(void);

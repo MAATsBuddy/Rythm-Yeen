@@ -55,8 +55,6 @@ int main() {
 
     Conductor cond = InitConductor(cond, 120);
 
-    // config conductor
-
     // game loop
     while (!WindowShouldClose()) {
         if (scene == 1 && UpdateMenu() == MENU_QUIT)
@@ -64,9 +62,10 @@ int main() {
         // update -----------------------------------
         dt = GetFrameTime();
 
-        UpdateTest(&inputTimer, dt, cond, &response);
         UpdateMusicStream(music);
         UpdateConductor(&cond, dt, music);
+        if (scene == 0)
+            UpdateTest(&inputTimer, dt, &cond, &response);
 
         percentPlayed = GetMusicTimePlayed(music) / GetMusicTimeLength(music);
         if (percentPlayed > 1.0f)
@@ -94,9 +93,6 @@ int main() {
             break;
         }
 
-        // draw some text using the default font
-        DrawText("Press H to hide/show mouse", 300, 50, 20, BLACK);
-
         // draw our texture to the screen
         DrawTextureV(Wulf, mousePos, WHITE);
 
@@ -123,11 +119,12 @@ Conductor InitConductor(Conductor c, int bpm) {
     (void)c;
     Conductor p = {0};
     p.bpm = bpm;
-    p.offset = 0.5f;
+    p.offset = 0.52f;
     p.beat = 0;
     p.lastBeat = 0;
     p.nextBeat = false;
     p.crotchet = 60 / (float)bpm;
+    p.nextBeatTime = 3.0f * p.crotchet;
     return p;
 }
 
@@ -140,5 +137,14 @@ void UpdateConductor(Conductor *c, float deltaTime, Music music) {
         c->nextBeat = true;
     } else {
         c->nextBeat = false;
+    }
+
+    float first = 3.0f * c->crotchet;
+    float span = 4.0f * c->crotchet;
+    if (c->songPos <= first) {
+        c->nextBeatTime = first;
+    } else {
+        float mod = fmodf(c->songPos - first, span);
+        c->nextBeatTime = (mod == 0.0f) ? c->songPos : c->songPos - mod + span;
     }
 }
