@@ -3,8 +3,15 @@
 
 void DrawMenu() {
     ClearBackground(BLUE);
-    
-    Vector2 pos = {100.0f, 200.0f};
-    DrawCircleV(pos, 25.0f, GREEN);
-    DrawText("This is not a button", 100, 200, 20, BLACK);
+
+    const char *title = "Rythm Yeen";
+    const char *subtitle = "vs Doggies";
+    int titleSize = 64;
+    int subtitleSize = 32;
+    int titleX = (GetScreenWidth() - MeasureText(title, titleSize)) / 2;
+    int subtitleX = (GetScreenWidth() - MeasureText(subtitle, subtitleSize)) / 2;
+    int titleY = GetScreenHeight() / 6;
+
+    DrawText(title, titleX, titleY, titleSize, RAYWHITE);
+    DrawText(subtitle, subtitleX, titleY + 80, subtitleSize, RAYWHITE);
 }
