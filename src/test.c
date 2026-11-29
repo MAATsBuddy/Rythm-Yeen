@@ -2,6 +2,13 @@
 
 #include <math.h>
 
+// Beat 0 is the first beat. Z is checked against each beat in this list.
+// Keep the list in ascending order. Presses can sit close together, such as
+// 7 and 9: each one still gets the three beats before it as a tell, and two
+// tells can be lit at the same time.
+static const int pressBeats[] = {3, 7, 9, 12, 13, 14, 18};
+static const int pressBeatCount = (int)(sizeof pressBeats / sizeof pressBeats[0]);
+
 enum {
     RESULT_IDLE = 0,
     RESULT_HIT = 1,
@@ -9,58 +16,71 @@ enum {
     RESULT_MISS = 3
 };
 
-typedef struct FourthBeat {
+typedef struct PressBeat {
     int index;
     float time;
     float secondsFromBeat;
-} FourthBeat;
+} PressBeat;
 
 static float HitWindow(const Conductor *cond) {
     return cond->crotchet * 0.25f;
 }
 
-// Nearest 4th beat of a 4-beat bar. secondsFromBeat is negative when early.
-static FourthBeat NearestFourthBeat(const Conductor *cond) {
-    float beat = cond->crotchet;
-    float bar = beat * 4.0f;
-    float firstFourth = beat * 3.0f;
-    FourthBeat nearest = {0};
+static PressBeat NearestPressBeat(const Conductor *cond) {
+    PressBeat nearest = {-1, 0.0f, 0.0f};
 
-    if (cond->songPos <= firstFourth) {
-        nearest.index = 3;
-        nearest.time = firstFourth;
-        nearest.secondsFromBeat = cond->songPos - firstFourth;
-        return nearest;
-    }
-
-    float sinceFirst = cond->songPos - firstFourth;
-    float intoBar = fmodf(sinceFirst, bar);
-    int barsPassed = (int)(sinceFirst / bar);
-    float previousTime = firstFourth + barsPassed * bar;
-
-    nearest.index = 3 + barsPassed * 4;
-    nearest.time = previousTime;
-    nearest.secondsFromBeat = intoBar;
-    if (intoBar > bar * 0.5f) {
-        nearest.index += 4;
-        nearest.time += bar;
-        nearest.secondsFromBeat = intoBar - bar;
+    for (int i = 0; i < pressBeatCount; i++) {
+        float time = pressBeats[i] * cond->crotchet;
+        float secondsFromBeat = cond->songPos - time;
+        bool closer = nearest.index < 0 || fabsf(secondsFromBeat) < fabsf(nearest.secondsFromBeat);
+        if (!closer)
+            continue;
+        nearest.index = pressBeats[i];
+        nearest.time = time;
+        nearest.secondsFromBeat = secondsFromBeat;
     }
     return nearest;
+}
+
+static bool TellLit(const Conductor *cond, int beatsBeforePress) {
+    for (int i = 0; i < pressBeatCount; i++) {
+        if (pressBeats[i] - cond->beat == beatsBeforePress)
+            return true;
+    }
+    return false;
+}
+
+static void RememberNextPress(Conductor *cond) {
+    float nextTime = -1.0f;
+
+    for (int i = 0; i < pressBeatCount; i++) {
+        float time = pressBeats[i] * cond->crotchet;
+        if (time < cond->songPos)
+            continue;
+        if (nextTime < 0.0f || time < nextTime)
+            nextTime = time;
+    }
+    if (nextTime >= 0.0f)
+        cond->nextBeatTime = nextTime;
 }
 
 void UpdateTest(float *inputTimer, float dt, Conductor *cond, int *response) {
     static int beatWaitingForInput = -1;
     static int beatAlreadyJudged = -1;
-    FourthBeat beat = NearestFourthBeat(cond);
+    PressBeat beat = NearestPressBeat(cond);
     float window = HitWindow(cond);
-    bool onTime = fabsf(beat.secondsFromBeat) <= window;
+    bool onTime = beat.index >= 0 && fabsf(beat.secondsFromBeat) <= window;
+
+    RememberNextPress(cond);
 
     if (*inputTimer > 0)
         *inputTimer -= dt;
 
-    if (onTime && beatAlreadyJudged != beat.index)
+    if (onTime && beatAlreadyJudged != beat.index) {
         beatWaitingForInput = beat.index;
+        *response = RESULT_IDLE;
+        *inputTimer = 0;
+    }
 
     if (IsKeyPressed(KEY_Z)) {
         cond->inputDiff = beat.secondsFromBeat;
@@ -97,8 +117,8 @@ void UpdateTest(float *inputTimer, float dt, Conductor *cond, int *response) {
 }
 
 void DrawTest(const Conductor cond, Music music, float inputTimer, float percentPlayed, int response) {
-    FourthBeat beat = NearestFourthBeat(&cond);
-    bool onTime = fabsf(beat.secondsFromBeat) <= HitWindow(&cond);
+    PressBeat beat = NearestPressBeat(&cond);
+    bool onTime = beat.index >= 0 && fabsf(beat.secondsFromBeat) <= HitWindow(&cond);
     Color circle = DARKBLUE;
     Color letter = RAYWHITE;
     const char *judge = "";
@@ -120,8 +140,8 @@ void DrawTest(const Conductor cond, Music music, float inputTimer, float percent
     DrawRectangle(200, 100, (int)(percentPlayed * 400.0f), 12, MAROON);
 
     for (int step = 0; step < 3; step++) {
-        bool isCurrentBeat = cond.beat % 4 == step;
-        DrawCircle(250 + step * 100, 400, 40, isCurrentBeat ? ORANGE : DARKBLUE);
+        bool isTell = TellLit(&cond, 3 - step);
+        DrawCircle(250 + step * 100, 400, 40, isTell ? ORANGE : DARKBLUE);
     }
 
     if (response == RESULT_HIT) {

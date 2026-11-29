@@ -1,7 +1,6 @@
 #include "raylib.h"
 #include "structures.h"
 
-#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -119,12 +118,11 @@ Conductor InitConductor(Conductor c, int bpm) {
     (void)c;
     Conductor p = {0};
     p.bpm = bpm;
-    p.offset = 0.52f;
+    p.offset = 0.55f;
     p.beat = 0;
     p.lastBeat = 0;
     p.nextBeat = false;
     p.crotchet = 60 / (float)bpm;
-    p.nextBeatTime = 3.0f * p.crotchet;
     return p;
 }
 
@@ -137,14 +135,5 @@ void UpdateConductor(Conductor *c, float deltaTime, Music music) {
         c->nextBeat = true;
     } else {
         c->nextBeat = false;
-    }
-
-    float first = 3.0f * c->crotchet;
-    float span = 4.0f * c->crotchet;
-    if (c->songPos <= first) {
-        c->nextBeatTime = first;
-    } else {
-        float mod = fmodf(c->songPos - first, span);
-        c->nextBeatTime = (mod == 0.0f) ? c->songPos : c->songPos - mod + span;
     }
 }
