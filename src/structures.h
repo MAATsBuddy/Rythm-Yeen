@@ -14,9 +14,15 @@ typedef struct Conductor {
     bool nextBeat;
 } Conductor;
 
+typedef enum MenuAction {
+    MENU_NONE,
+    MENU_QUIT
+} MenuAction;
+
 // Function declarations
 void UpdateTest(float *inputTimer, float dt, Conductor cond, int *response);
 void DrawTest(const Conductor cond, Music music, float inputTimer, float percentPlayed, int response);
-void DrawMenu();
+void DrawMenu(void);
+MenuAction UpdateMenu(void);
 
 #endif // struct h

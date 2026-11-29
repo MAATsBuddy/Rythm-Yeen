@@ -317,3 +317,33 @@ if (downloadRaylib) then
             compileas "Objective-C"
 
         filter{}
+
+    project "menu_tests"
+        kind "ConsoleApp"
+        language "C"
+        cdialect "C17"
+        location "../"
+        targetdir "../bin/%{cfg.buildcfg}"
+        dependson { "raylib" }
+
+        files { "../tests/test_menu.c", "../src/menu.c" }
+        includedirs { "../src", raylib_dir .. "/src" }
+        links { "raylib" }
+
+        filter "system:windows"
+            defines { "_WIN32" }
+            links { "winmm", "gdi32", "opengl32" }
+
+        filter "system:linux"
+            links { "pthread", "m", "dl", "rt" }
+
+        filter { "system:linux", "options:wayland=off" }
+            links { "X11" }
+
+        filter { "system:linux", "options:wayland=on" }
+            links { "wayland-client", "wayland-cursor", "wayland-egl", "xkbcommon" }
+
+        filter "system:macosx"
+            links { "OpenGL.framework", "Cocoa.framework", "IOKit.framework", "CoreFoundation.framework", "CoreAudio.framework", "CoreVideo.framework", "AudioToolbox.framework", "QuartzCore.framework" }
+
+        filter {}

@@ -5,7 +5,7 @@
     "tasks": [
         {
             "label": "build debug",
-            "type": "process",
+            "type": "shell",
             "command": "make",
             "windows": {
                 "command": "mingw32-make.exe",
@@ -26,7 +26,7 @@
         },
         {
             "label": "build debug no premake",
-            "type": "process",
+            "type": "shell",
             "command": "make",
             "windows": {
                 "command": "mingw32-make.exe",
@@ -46,7 +46,7 @@
         },
         {
             "label": "build release",
-            "type": "process",
+            "type": "shell",
             "command": "make",
             "windows": {
                 "command": "mingw32-make.exe",
@@ -75,7 +75,7 @@
         },
         {
             "label": "Clean",
-            "type": "process",
+            "type": "shell",
             "command": "make",
             "windows": {
                 "command": "mingw32-make.exe",
@@ -104,8 +104,8 @@
         },
         {
             "label": "UpdateMake",
-            "type": "process",
-            "command": "./premake5",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/premake5",
             "options": {
                 "cwd": "${workspaceFolder}/build/"
             },
@@ -113,21 +113,21 @@
                 "gmake"
             ],
             "windows": {
-                "command": "./premake5.exe"
+                "command": "${workspaceFolder}/build/premake5.exe"
             },
             "linux": {
-                "command": "./premake5"
+                "command": "${workspaceFolder}/build/premake5"
             },
             "osx": {
-                "command": "premake5.osx"
+                "command": "${workspaceFolder}/build/premake5.osx"
             },
             "group": "build",
             "dependsOn": ["Generate compile_commands.json"]
         },
         {
             "label": "Generate compile_commands.json",
-            "type": "process",
-            "command": "./premake5",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/premake5",
             "options": {
                 "cwd": "${workspaceFolder}/build/"
             },
@@ -135,13 +135,13 @@
                 "ecc"
             ],
             "windows": {
-                "command": "./premake5.exe"
+                "command": "${workspaceFolder}/build/premake5.exe"
             },
             "linux": {
-                "command": "./premake5"
+                "command": "${workspaceFolder}/build/premake5"
             },
             "osx": {
-                "command": "premake5.osx"
+                "command": "${workspaceFolder}/build/premake5.osx"
             },
             "group": "build",
             "problemMatcher": []

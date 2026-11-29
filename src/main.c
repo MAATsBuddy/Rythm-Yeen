@@ -59,6 +59,8 @@ int main() {
 
     // game loop
     while (!WindowShouldClose()) {
+        if (scene == 1 && UpdateMenu() == MENU_QUIT)
+            break;
         // update -----------------------------------
         dt = GetFrameTime();
 
@@ -77,17 +79,17 @@ int main() {
         if(IsKeyDown(KEY_LEFT_CONTROL))
         {
             if(IsKeyDown(KEY_ONE)) scene = 1;
-            if(IsKeyDown(KEY_TWO)) scene = 2;
+            if(IsKeyDown(KEY_ZERO)) scene = 0;
         }
 
         // drawing --------------------------------
         BeginDrawing();
 
         switch (scene) {
-        case 1:
+        case 0:
             DrawTest(cond, music, inputTimer, percentPlayed, response);
             break;
-        case 2:
+        case 1:
             DrawMenu();
             break;
         }
