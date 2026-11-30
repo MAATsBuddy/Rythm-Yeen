@@ -1,150 +1,77 @@
 {
-    // See https://go.microsoft.com/fwlink/?LinkId=733558
-    // for the documentation about the tasks.json format
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "build debug",
-            "type": "shell",
-            "command": "make",
-            "windows": {
-                "command": "mingw32-make.exe",
+            "type": "cppbuild",
+            "label": "Compilar Raylib Jogo",
+            "command": "/usr/bin/gcc",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "${file}",
+                "/var/home/aluno/Rythm-Yeen/src/menu.c",
+                "/var/home/aluno/Rythm-Yeen/src/rhythm.c",
+                "/var/home/aluno/Rythm-Yeen/src/test.c",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}",
+                "-lraylib",
+                "-lGL",
+                "-lm",
+                "-lpthread",
+                "-ldl",
+                "-lrt",
+                "-lX11"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
             },
-            "osx": {
-                "args": [
-                    "config=debug_arm64"
-                ],
-            },
+            "problemMatcher": [
+                "$gcc"
+            ],
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
-            "problemMatcher": [
-                "$gcc"
-            ],
-            "dependsOn":["UpdateMake"]
+            "detail": "Tarefa customizada para compilar Raylib no Linux."
         },
         {
-            "label": "build debug no premake",
-            "type": "shell",
-            "command": "make",
-            "windows": {
-                "command": "mingw32-make.exe",
-            },
-            "osx": {
-                "args": [
-                    "config=debug_arm64"
-                ],
-            },
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            },
-            "problemMatcher": [
-                "$gcc"
-            ]
-        },
-        {
-            "label": "build release",
-            "type": "shell",
-            "command": "make",
-            "windows": {
-                "command": "mingw32-make.exe",
-                "args": [
-                    "config=release_x64"
-                ],
-            },
-            "linux": {
-                "args": [
-                    "config=release_x64"
-                ],
-            },
-            "osx": {
-                "args": [
-                    "config=release_arm64"
-                ],
-            },
-             "group": {
-                "kind": "build",
-                "isDefault": false
-            },
-            "problemMatcher": [
-                "$gcc"
-            ],
-            "dependsOn":["UpdateMake"]
-        },
-        {
-            "label": "Clean",
-            "type": "shell",
-            "command": "make",
-            "windows": {
-                "command": "mingw32-make.exe",
-                "args": [
-                    "clean"
-                ],
-            },
-            "linux": {
-                "args": [
-                    "clean"
-                ],
-            },
-            "osx": {
-                "args": [
-                    "clean"
-                ],
-            },
-             "group": {
-                "kind": "build",
-                "isDefault": false
-            },
-            "problemMatcher": [
-                "$gcc"
-            ],
-            "dependsOn":["UpdateMake"]
-        },
-        {
-            "label": "UpdateMake",
-            "type": "shell",
-            "command": "${workspaceFolder}/build/premake5",
-            "options": {
-                "cwd": "${workspaceFolder}/build/"
-            },
+            "type": "cppbuild",
+            "label": "C/C++: clang build active file",
+            "command": "/usr/bin/clang",
             "args": [
-                "gmake"
+                "-fcolor-diagnostics",
+                "-fansi-escape-codes",
+                "-g",
+                "${file}",
+                "-o",
+                "${fileDirname}/${fileBasenameNoExtension}"
             ],
-            "windows": {
-                "command": "${workspaceFolder}/build/premake5.exe"
+            "options": {
+                "cwd": "${fileDirname}"
             },
-            "linux": {
-                "command": "${workspaceFolder}/build/premake5"
-            },
-            "osx": {
-                "command": "${workspaceFolder}/build/premake5.osx"
-            },
+            "problemMatcher": [
+                "$gcc"
+            ],
             "group": "build",
-            "dependsOn": ["Generate compile_commands.json"]
+            "detail": "compiler: /usr/bin/clang"
         },
         {
-            "label": "Generate compile_commands.json",
-            "type": "shell",
-            "command": "${workspaceFolder}/build/premake5",
-            "options": {
-                "cwd": "${workspaceFolder}/build/"
-            },
-            "args": [
-                "ecc"
+            "type": "cmake",
+            "label": "CMake: build",
+            "command": "build",
+            "targets": [
+                "[N/A - Select Kit]"
             ],
-            "windows": {
-                "command": "${workspaceFolder}/build/premake5.exe"
-            },
-            "linux": {
-                "command": "${workspaceFolder}/build/premake5"
-            },
-            "osx": {
-                "command": "${workspaceFolder}/build/premake5.osx"
-            },
             "group": "build",
-            "problemMatcher": []
+            "problemMatcher": [],
+            "detail": "CMake template build task"
+        },
+        {
+            "type": "cmake",
+            "label": "CMake: install",
+            "command": "install",
+            "problemMatcher": [],
+            "detail": "CMake template install task"
         }
     ]
 }
