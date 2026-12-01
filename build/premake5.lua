@@ -326,7 +326,7 @@ if (downloadRaylib) then
         targetdir "../bin/%{cfg.buildcfg}"
         dependson { "raylib" }
 
-        files { "../tests/test_menu.c", "../src/menu.c" }
+        files { "../tests/test_menu.c", "../src/menu.c", "../src/rhythm.c" }
         includedirs { "../src", raylib_dir .. "/src" }
         links { "raylib" }
 

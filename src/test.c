@@ -2,7 +2,7 @@
 
 // Beat 0 is the first beat. Add a number here to ask for another Z press.
 // The three beats before each number light the warning circles.
-static const int pressBeats[] = {3, 7, 9, 12, 13, 14, 18};
+static const int pressBeats[] = {3, 7, 9, 12, 13, 14, 18, 25, 27, 28, 30};
 static const int pressBeatCount = (int)(sizeof pressBeats / sizeof pressBeats[0]);
 
 static RhythmState state = {

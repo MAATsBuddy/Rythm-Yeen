@@ -1,5 +1,15 @@
 #include "menu.h"
 
+static const int pressBeats[] = {4, 8};
+static const int pressBeatCount = (int)(sizeof pressBeats / sizeof pressBeats[0]);
+
+static RhythmState state = {
+    .result = RHYTHM_IDLE,
+    .resultTimer = 0,
+    .waitingBeat = -1,
+    .judgedBeat = -1
+};
+
 static Rectangle QuitButton(void) {
     Rectangle button = {0};
     button.width = 220.0f;
@@ -32,7 +42,7 @@ void DrawMenu(void) {
              (int)(button.y + (button.height - quitSize) / 2.0f), quitSize, RAYWHITE);
 }
 
-void DrawCoffeeTutorial(void) {
+void DrawCoffeeTutorial(const Conductor cond, Music music) {
     ClearBackground(DARKBLUE);
     DrawText("Café da manhã", 10, 10, 40, RAYWHITE);
     DrawText("As hienas não podem começar o dia sem um", 10, 60, 30, RAYWHITE);
@@ -40,6 +50,40 @@ void DrawCoffeeTutorial(void) {
     DrawText("Aperte Z na quarta batida para transformar os", 10, 160, 30, RAYWHITE);
     DrawText("grãos em café", 10, 200, 30, RAYWHITE);
 
+    bool onTime = RhythmInWindow(&cond, pressBeats, pressBeatCount);
+    Color circle = BLUE;
+    Color letter = RAYWHITE;
+    const char *judge = "";
+
+    for (int step = 0; step < 3; step++) {
+        bool isTell = RhythmTellLit(&cond, pressBeats, pressBeatCount, 3 - step);
+        DrawCircle(280 + step * 80, 500, 30, isTell ? ORANGE : BLUE);
+    }
+
+    if (state.result == RHYTHM_HIT) {
+        circle = YELLOW;
+        letter = BLACK;
+    } else if (state.result == RHYTHM_OFFBEAT || state.result == RHYTHM_MISS) {
+        circle = RED;
+    } else if (onTime) {
+        circle = ORANGE;
+        letter = BLACK;
+    }
+
+    DrawCircle(520, 500, 30, circle);
+    DrawText("Z", 520 - MeasureText("Z", 20) / 2, 500, 20, letter);
+
+    if (state.result == RHYTHM_HIT || state.result == RHYTHM_OFFBEAT)
+        judge = TextFormat("%+.0f ms", cond.inputDiff * 1000.0f);
+    else if (state.result == RHYTHM_MISS)
+        judge = "miss";
+
+    if (judge[0] != '\0')
+        DrawText(judge, 550 - MeasureText(judge, 20) / 2, 460, 20, BLACK);
+}
+
+void UpdateTutorial(Conductor *cond, float dt) {
+    RhythmUpdate(&state, cond, pressBeats, pressBeatCount, dt);
 }
 
 MenuAction UpdateMenu(void) {

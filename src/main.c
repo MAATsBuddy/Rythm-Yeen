@@ -34,11 +34,14 @@ int main(void) {
         UpdateConductor(&cond, music);
         if (scene == SCENE_RHYTHM)
             UpdateTest(&cond, dt);
+        else if (scene == SCENE_COFFEE_TUTORIAL)
+            UpdateTutorial(&cond, dt);
 
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ONE)) {
             StopMusicStream(music);
             UnloadMusicStream(music);
             music = LoadMusicStream("Train.mp3");
+            cond = InitConductor(150);
             PlayMusicStream(music);
             scene = SCENE_MENU;
         }
@@ -46,6 +49,7 @@ int main(void) {
             StopMusicStream(music);
             UnloadMusicStream(music);
             music = LoadMusicStream("Train2.mp3");
+            cond = InitConductor(120);
             PlayMusicStream(music);
             scene = SCENE_RHYTHM;
         }
@@ -53,6 +57,7 @@ int main(void) {
             StopMusicStream(music);
             UnloadMusicStream(music);
             music = LoadMusicStream("tutorial.mp3");
+            cond = InitConductor(100);
             PlayMusicStream(music);
             scene = SCENE_COFFEE_TUTORIAL;
         }
@@ -61,7 +66,7 @@ int main(void) {
         if (scene == SCENE_RHYTHM)
             DrawTest(cond, music);
         else if (scene == SCENE_COFFEE_TUTORIAL)
-            DrawCoffeeTutorial();
+            DrawCoffeeTutorial(cond, music);
         else
             DrawMenu();
         EndDrawing();
