@@ -9,6 +9,7 @@ typedef enum MenuAction {
 } MenuAction;
 
 void DrawMenu(void);
+void DrawCoffeeTutorial(void);
 MenuAction UpdateMenu(void);
 
 #endif

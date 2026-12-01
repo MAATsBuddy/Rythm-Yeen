@@ -22,17 +22,18 @@ On Debian or Ubuntu:
 sudo apt install build-essential libgl1-mesa-dev libx11-dev libxrandr-dev libxi-dev libxinerama-dev libxcursor-dev libxext-dev
 ```
 
-From the project root:
+From the project root, the first time:
 
 ```
 cd build
+chmod +x premake5
 ./premake5 gmake
 cd ..
 make
 ./bin/Debug/Rythm-Yeen
 ```
 
-Run `./premake5` from the `build` folder. The first run needs internet to download raylib. If the shell says `Permission denied`, run `chmod +x premake5` in that folder and try again.
+`./bin/Debug/Rythm-Yeen` is the last program `make` built. After you change the code, run `make` again before that command, or the old program keeps running. Run `./premake5` from the `build` folder. The first run needs internet to download raylib.
 
 ## Windows
 

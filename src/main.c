@@ -7,7 +7,8 @@
 
 enum {
     SCENE_RHYTHM = 0,
-    SCENE_MENU = 1
+    SCENE_MENU = 1,
+    SCENE_COFFEE_TUTORIAL = 2
 };
 
 int main(void) {
@@ -17,7 +18,7 @@ int main(void) {
     InitAudioDevice();
     SearchAndSetResourceDir("resources");
 
-    Music music = LoadMusicStream("Train2.mp3");
+    Music music = LoadMusicStream("Train.mp3");
     Conductor cond = InitConductor(120);
 
     SetTargetFPS(60);
@@ -34,15 +35,32 @@ int main(void) {
         if (scene == SCENE_RHYTHM)
             UpdateTest(&cond, dt);
 
-        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyDown(KEY_ONE))
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ONE)) {
+            StopMusicStream(music);
+            UnloadMusicStream(music);
+            music = LoadMusicStream("Train.mp3");
+            PlayMusicStream(music);
             scene = SCENE_MENU;
-        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyDown(KEY_ZERO))
+        }
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ZERO)) {
+            StopMusicStream(music);
+            UnloadMusicStream(music);
+            music = LoadMusicStream("Train2.mp3");
+            PlayMusicStream(music);
             scene = SCENE_RHYTHM;
+        }
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_TWO)) {
+            StopMusicStream(music);
+            UnloadMusicStream(music);
+            music = LoadMusicStream("tutorial.mp3");
+            PlayMusicStream(music);
+            scene = SCENE_COFFEE_TUTORIAL;
+        }
 
         BeginDrawing();
         if (scene == SCENE_RHYTHM)
             DrawTest(cond, music);
-        if (scene == SCENE_COFFEE_TUTORIAL)
+        else if (scene == SCENE_COFFEE_TUTORIAL)
             DrawCoffeeTutorial();
         else
             DrawMenu();
