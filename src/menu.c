@@ -13,9 +13,6 @@ void DrawMenu(void) {
     Rectangle button = QuitButton();
     Vector2 mouse = GetMousePosition();
     bool hover = CheckCollisionPointRec(mouse, button);
-    const char *title = "Rythm Yeen";
-    const char *subtitle = "vs Doggies";
-    const char *quit = "Quit";
     int titleSize = 64;
     int subtitleSize = 32;
     int quitSize = 32;
@@ -25,11 +22,19 @@ void DrawMenu(void) {
     int quitWidth = MeasureText(quit, quitSize);
 
     ClearBackground(BLUE);
-    DrawText(title, titleX, titleY, titleSize, RAYWHITE);
-    DrawText(subtitle, subtitleX, titleY + 80, subtitleSize, RAYWHITE);
+    DrawText("Rythm Yeen", titleX, titleY, titleSize, RAYWHITE);
+    DrawText("vs Doggies", subtitleX, titleY + 80, subtitleSize, RAYWHITE);
     DrawRectangleRounded(button, 0.5f, 12, hover ? ORANGE : DARKBLUE);
-    DrawText(quit, (int)(button.x + (button.width - quitWidth) / 2.0f),
+    DrawText("Quit", (int)(button.x + (button.width - quitWidth) / 2.0f),
              (int)(button.y + (button.height - quitSize) / 2.0f), quitSize, RAYWHITE);
+}
+
+void DrawCoffeeTutorial(void) {
+    ClearBackground(DARKBLUE);
+    DrawText("Café da manhã", 10, 10, 20, RAYWHITE);
+    DrawText(TextFormat("As hienas não podem começar o dia sem um café\nvindo da sua maquina de café favorita\nAprete Z na quarta batida transformar os grãos em café"), 10, 30, 20, RAYWHITE);
+    
+
 }
 
 MenuAction UpdateMenu(void) {

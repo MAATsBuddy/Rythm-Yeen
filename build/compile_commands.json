@@ -17,6 +17,31 @@
       "-std=c++20",
       "-c",
       "-o",
+      "obj/x64/Debug/Rythm-Yeen/menu.o",
+      "src/menu.h"
+    ],
+    "directory": "/home/seiji/Projects/Rythm-Yeen/",
+    "file": "/home/seiji/Projects/Rythm-Yeen/src/menu.h",
+    "output": "/home/seiji/Projects/Rythm-Yeen/obj/x64/Debug/Rythm-Yeen/menu.o"
+  },
+  {
+    "arguments": [
+      "g++",
+      "-MD",
+      "-MP",
+      "-DDEBUG",
+      "-DPLATFORM_DESKTOP",
+      "-DGRAPHICS_API_OPENGL_33",
+      "-D_GLFW_X11",
+      "-Isrc",
+      "-Iinclude",
+      "-Ibuild/external/raylib-master/src",
+      "-m64",
+      "-Wshadow",
+      "-g",
+      "-std=c++20",
+      "-c",
+      "-o",
       "obj/x64/Debug/Rythm-Yeen/resource_dir.o",
       "src/resource_dir.h"
     ],
@@ -67,12 +92,12 @@
       "-std=c++20",
       "-c",
       "-o",
-      "obj/x64/Debug/Rythm-Yeen/structures.o",
-      "src/structures.h"
+      "obj/x64/Debug/Rythm-Yeen/test.o",
+      "src/test.h"
     ],
     "directory": "/home/seiji/Projects/Rythm-Yeen/",
-    "file": "/home/seiji/Projects/Rythm-Yeen/src/structures.h",
-    "output": "/home/seiji/Projects/Rythm-Yeen/obj/x64/Debug/Rythm-Yeen/structures.o"
+    "file": "/home/seiji/Projects/Rythm-Yeen/src/test.h",
+    "output": "/home/seiji/Projects/Rythm-Yeen/obj/x64/Debug/Rythm-Yeen/test.o"
   },
   {
     "arguments": [

@@ -2,94 +2,97 @@
 
 #include <math.h>
 
-float RhythmHitWindow(const Conductor *cond) {
+typedef struct Press {
+    int index;
+    float secondsFromBeat;
+} Press;
+
+Conductor InitConductor(int bpm) {
+    Conductor cond = {0};
+    cond.bpm = bpm;
+    cond.offset = 0.55f;
+    cond.crotchet = 60.0f / (float)bpm;
+    return cond;
+}
+
+void UpdateConductor(Conductor *cond, Music music) {
+    cond->songPos = GetMusicTimePlayed(music) + cond->offset;
+    cond->beat = (int)(cond->songPos / cond->crotchet);
+}
+
+static float HitWindow(const Conductor *cond) {
     return cond->crotchet * 0.25f;
 }
 
-RhythmPress RhythmNearestPress(const Conductor *cond, RhythmChart chart) {
-    RhythmPress nearest = {-1, 0.0f, 0.0f};
+static Press NearestPress(const Conductor *cond, const int *beats, int beatCount) {
+    Press nearest = {-1, 0.0f};
 
-    for (int i = 0; i < chart.count; i++) {
-        float time = chart.beats[i] * cond->crotchet;
-        float secondsFromBeat = cond->songPos - time;
+    for (int i = 0; i < beatCount; i++) {
+        float secondsFromBeat = cond->songPos - beats[i] * cond->crotchet;
         bool closer = nearest.index < 0 || fabsf(secondsFromBeat) < fabsf(nearest.secondsFromBeat);
         if (!closer)
             continue;
-        nearest.index = chart.beats[i];
-        nearest.time = time;
+        nearest.index = beats[i];
         nearest.secondsFromBeat = secondsFromBeat;
     }
     return nearest;
 }
 
-bool RhythmTellLit(const Conductor *cond, RhythmChart chart, int beatsBeforePress) {
-    for (int i = 0; i < chart.count; i++) {
-        if (chart.beats[i] - cond->beat == beatsBeforePress)
+bool RhythmTellLit(const Conductor *cond, const int *beats, int beatCount, int beatsBeforePress) {
+    for (int i = 0; i < beatCount; i++) {
+        if (beats[i] - cond->beat == beatsBeforePress)
             return true;
     }
     return false;
 }
 
-void RhythmRememberNextPress(Conductor *cond, RhythmChart chart) {
-    float nextTime = -1.0f;
-
-    for (int i = 0; i < chart.count; i++) {
-        float time = chart.beats[i] * cond->crotchet;
-        if (time < cond->songPos)
-            continue;
-        if (nextTime < 0.0f || time < nextTime)
-            nextTime = time;
-    }
-    if (nextTime >= 0.0f)
-        cond->nextBeatTime = nextTime;
+bool RhythmInWindow(const Conductor *cond, const int *beats, int beatCount) {
+    Press beat = NearestPress(cond, beats, beatCount);
+    return beat.index >= 0 && fabsf(beat.secondsFromBeat) <= HitWindow(cond);
 }
 
-void RhythmUpdate(RhythmState *state, RhythmChart chart, Conductor *cond, float *inputTimer, float dt, int *response) {
-    RhythmPress beat = RhythmNearestPress(cond, chart);
-    float window = RhythmHitWindow(cond);
+void RhythmUpdate(RhythmState *state, Conductor *cond, const int *beats, int beatCount, float dt) {
+    Press beat = NearestPress(cond, beats, beatCount);
+    float window = HitWindow(cond);
     bool onTime = beat.index >= 0 && fabsf(beat.secondsFromBeat) <= window;
 
-    RhythmRememberNextPress(cond, chart);
+    if (state->resultTimer > 0)
+        state->resultTimer -= dt;
 
-    if (*inputTimer > 0)
-        *inputTimer -= dt;
-
-    if (onTime && state->beatAlreadyJudged != beat.index) {
-        state->beatWaitingForInput = beat.index;
-        *response = RHYTHM_IDLE;
-        *inputTimer = 0;
+    if (onTime && state->judgedBeat != beat.index) {
+        state->waitingBeat = beat.index;
+        state->result = RHYTHM_IDLE;
+        state->resultTimer = 0;
     }
 
     if (IsKeyPressed(KEY_Z)) {
         cond->inputDiff = beat.secondsFromBeat;
-        *response = onTime ? RHYTHM_HIT : RHYTHM_OFFBEAT;
-        *inputTimer = cond->crotchet;
-        // A press in the window, or after that window opened, settles the beat.
-        if (onTime || state->beatWaitingForInput == beat.index) {
-            state->beatAlreadyJudged = beat.index;
-            state->beatWaitingForInput = -1;
+        state->result = onTime ? RHYTHM_HIT : RHYTHM_OFFBEAT;
+        state->resultTimer = cond->crotchet;
+        if (onTime || state->waitingBeat == beat.index) {
+            state->judgedBeat = beat.index;
+            state->waitingBeat = -1;
         }
     }
 
-    if (state->beatWaitingForInput >= 0) {
-        float windowEnd = state->beatWaitingForInput * cond->crotchet + window;
-        float sinceWindowClosed = cond->songPos - windowEnd;
+    if (state->waitingBeat >= 0) {
+        float sinceWindowClosed = cond->songPos - (state->waitingBeat * cond->crotchet + window);
         bool windowJustClosed = sinceWindowClosed > 0.0f && sinceWindowClosed <= cond->crotchet;
         bool windowClosedLongAgo = sinceWindowClosed > cond->crotchet;
 
         if (windowJustClosed) {
-            *response = RHYTHM_MISS;
-            *inputTimer = cond->crotchet * 0.5f;
-            state->beatAlreadyJudged = state->beatWaitingForInput;
-            state->beatWaitingForInput = -1;
+            state->result = RHYTHM_MISS;
+            state->resultTimer = cond->crotchet * 0.5f;
+            state->judgedBeat = state->waitingBeat;
+            state->waitingBeat = -1;
         } else if (windowClosedLongAgo) {
-            state->beatAlreadyJudged = state->beatWaitingForInput;
-            state->beatWaitingForInput = -1;
+            state->judgedBeat = state->waitingBeat;
+            state->waitingBeat = -1;
         }
     }
 
-    if (*inputTimer < 0) {
-        *inputTimer = 0;
-        *response = RHYTHM_IDLE;
+    if (state->resultTimer < 0) {
+        state->resultTimer = 0;
+        state->result = RHYTHM_IDLE;
     }
 }

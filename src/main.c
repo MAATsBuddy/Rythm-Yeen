@@ -1,140 +1,56 @@
 #include "raylib.h"
 #include "menu.h"
+#include "test.h"
 #include "rhythm.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <time.h>
+#include "resource_dir.h"
 
-#include "resource_dir.h" // utility header for SearchAndSetResourceDir
+enum {
+    SCENE_RHYTHM = 0,
+    SCENE_MENU = 1
+};
 
-Conductor InitConductor(Conductor c, int bpm);
-void UpdateConductor(Conductor *c, float deltaTime, Music music);
-
-int main() {
-    // rand
-    srand(time(NULL));
-
-    // Tell the window to use vsync and work on high DPI displays
+int main(void) {
+    int scene = SCENE_MENU;
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
-
-    // Create the window and OpenGL context
     InitWindow(800, 600, "Rythm Yeen (vs Doggies)");
-
-    // initialize audio device
     InitAudioDevice();
-
-    // Utility function from resource_dir.h to find the resources folder and set
-    // it as the current working directory so we can load from it
     SearchAndSetResourceDir("resources");
 
-    // Load a texture from the resources directory
-    Texture Wulf = LoadTexture("WulfTemplate.png");
-
-    // Load music from the resources directory
     Music music = LoadMusicStream("Train2.mp3");
+    Conductor cond = InitConductor(120);
 
-    // set fps
     SetTargetFPS(60);
-
-    // variables
-    Vector2 mousePos = {100.0f, 100.0f};
-    Color ballColor[4] = {DARKBLUE, DARKBLUE, DARKBLUE, DARKBLUE};
-    float percentPlayed = 0.0f;
-    float dt = GetFrameTime();
-    int scene = 1;
-
-    //variables
-    int response = 0;
-    float inputTimer = 0;
-
     PlayMusicStream(music);
-    SetMusicPan(music, 0.5f);
-    SetMusicVolume(music, 1.0f);
-    ResumeMusicStream(music);
 
-    Conductor cond = InitConductor(cond, 120);
-
-    // game loop
     while (!WindowShouldClose()) {
-        if (scene == 1 && UpdateMenu() == MENU_QUIT)
+        float dt = GetFrameTime();
+
+        if (scene == SCENE_MENU && UpdateMenu() == MENU_QUIT)
             break;
-        // update -----------------------------------
-        dt = GetFrameTime();
 
         UpdateMusicStream(music);
-        UpdateConductor(&cond, dt, music);
-        if (scene == 0)
-            UpdateTest(&inputTimer, dt, &cond, &response);
+        UpdateConductor(&cond, music);
+        if (scene == SCENE_RHYTHM)
+            UpdateTest(&cond, dt);
 
-        percentPlayed = GetMusicTimePlayed(music) / GetMusicTimeLength(music);
-        if (percentPlayed > 1.0f)
-            percentPlayed = 1.0f;
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyDown(KEY_ONE))
+            scene = SCENE_MENU;
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyDown(KEY_ZERO))
+            scene = SCENE_RHYTHM;
 
-        // get mouse pos
-        mousePos = GetMousePosition();
-
-        //chage scene
-        if(IsKeyDown(KEY_LEFT_CONTROL))
-        {
-            if(IsKeyDown(KEY_ONE)) scene = 1;
-            if(IsKeyDown(KEY_ZERO)) scene = 0;
-        }
-
-        // drawing --------------------------------
         BeginDrawing();
-
-        switch (scene) {
-        case 0:
-            DrawTest(cond, music, inputTimer, percentPlayed, response);
-            break;
-        case 1:
+        if (scene == SCENE_RHYTHM)
+            DrawTest(cond, music);
+        if (scene == SCENE_COFFEE_TUTORIAL)
+            DrawCoffeeTutorial();
+        else
             DrawMenu();
-            break;
-        }
-
-        // draw our texture to the screen
-        DrawTextureV(Wulf, mousePos, WHITE);
-
-        // end the frame and get ready for the next one  (display frame, poll
-        // input, etc...)
         EndDrawing();
     }
 
-    // unload music
     UnloadMusicStream(music);
-
-    // (music streaming is automatically stopped)
     CloseAudioDevice();
-
-    // unload our texture so it can be cleaned up
-    UnloadTexture(Wulf);
-
-    // destroy the window and cleanup the OpenGL context
     CloseWindow();
     return 0;
-}
-
-Conductor InitConductor(Conductor c, int bpm) {
-    (void)c;
-    Conductor p = {0};
-    p.bpm = bpm;
-    p.offset = 0.55f;
-    p.beat = 0;
-    p.lastBeat = 0;
-    p.nextBeat = false;
-    p.crotchet = 60 / (float)bpm;
-    return p;
-}
-
-void UpdateConductor(Conductor *c, float deltaTime, Music music) {
-    (void)deltaTime;
-    c->songPos = GetMusicTimePlayed(music) + c->offset;
-    c->beat = (int)(c->songPos / c->crotchet);
-    if (c->lastBeat != c->beat) {
-        c->lastBeat = c->beat;
-        c->nextBeat = true;
-    } else {
-        c->nextBeat = false;
-    }
 }

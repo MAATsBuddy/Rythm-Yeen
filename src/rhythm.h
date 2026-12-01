@@ -3,32 +3,22 @@
 
 #include "raylib.h"
 
+// Where the song is, measured in beats. Beat 0 is the first beat.
 typedef struct Conductor {
     int bpm;
     float crotchet;
     float songPos;
     float offset;
     int beat;
-    int lastBeat;
-    bool nextBeat;
     float inputDiff;
-    float nextBeatTime;
 } Conductor;
 
-typedef struct RhythmChart {
-    const int *beats;
-    int count;
-} RhythmChart;
-
-typedef struct RhythmPress {
-    int index;
-    float time;
-    float secondsFromBeat;
-} RhythmPress;
-
+// One rhythm game's score for the beat it is currently judging.
 typedef struct RhythmState {
-    int beatWaitingForInput;
-    int beatAlreadyJudged;
+    int result;
+    float resultTimer;
+    int waitingBeat;
+    int judgedBeat;
 } RhythmState;
 
 enum {
@@ -38,12 +28,10 @@ enum {
     RHYTHM_MISS = 3
 };
 
-void UpdateTest(float *inputTimer, float dt, Conductor *cond, int *response);
-void DrawTest(const Conductor cond, Music music, float inputTimer, float percentPlayed, int response);
-float RhythmHitWindow(const Conductor *cond);
-RhythmPress RhythmNearestPress(const Conductor *cond, RhythmChart chart);
-bool RhythmTellLit(const Conductor *cond, RhythmChart chart, int beatsBeforePress);
-void RhythmRememberNextPress(Conductor *cond, RhythmChart chart);
-void RhythmUpdate(RhythmState *state, RhythmChart chart, Conductor *cond, float *inputTimer, float dt, int *response);
+Conductor InitConductor(int bpm);
+void UpdateConductor(Conductor *cond, Music music);
+void RhythmUpdate(RhythmState *state, Conductor *cond, const int *beats, int beatCount, float dt);
+bool RhythmTellLit(const Conductor *cond, const int *beats, int beatCount, int beatsBeforePress);
+bool RhythmInWindow(const Conductor *cond, const int *beats, int beatCount);
 
 #endif
