@@ -3,6 +3,9 @@
 static const int pressBeats[] = {4, 8};
 static const int pressBeatCount = (int)(sizeof pressBeats / sizeof pressBeats[0]);
 
+static int heardBeat = -1;
+static int lastResult = RHYTHM_IDLE;
+
 static RhythmState state = {
     .result = RHYTHM_IDLE,
     .resultTimer = 0,
@@ -46,9 +49,9 @@ void DrawCoffeeTutorial(const Conductor cond, Music music) {
     ClearBackground(DARKBLUE);
     DrawText("Café da manhã", 10, 10, 40, RAYWHITE);
     DrawText("As hienas não podem começar o dia sem um", 10, 60, 30, RAYWHITE);
-    DrawText("café vindo da sua maquina de café favorita.", 10, 100, 30, RAYWHITE);
-    DrawText("Aperte Z na quarta batida para transformar os", 10, 160, 30, RAYWHITE);
-    DrawText("grãos em café", 10, 200, 30, RAYWHITE);
+    DrawText("café feito pela unica maquina de café, você!", 10, 100, 30, RAYWHITE);
+    DrawText("Aperte Z na quarta batida para encher os copos", 10, 160, 30, RAYWHITE);
+    DrawText("de café", 10, 200, 30, RAYWHITE);
 
     bool onTime = RhythmInWindow(&cond, pressBeats, pressBeatCount);
     Color circle = BLUE;
@@ -82,8 +85,22 @@ void DrawCoffeeTutorial(const Conductor cond, Music music) {
         DrawText(judge, 550 - MeasureText(judge, 20) / 2, 460, 20, BLACK);
 }
 
-void UpdateTutorial(Conductor *cond, float dt) {
+void UpdateTutorial(Conductor *cond, float dt, Sound fxCoffeeHint, Sound fxQuickPour) {
     RhythmUpdate(&state, cond, pressBeats, pressBeatCount, dt);
+    SetSoundVolume(fxCoffeeHint, 1.6f);
+    SetSoundVolume(fxQuickPour, 3.0f);
+
+    if (cond->beat != heardBeat) {
+        heardBeat = cond->beat;
+        if (RhythmTellLit(cond, pressBeats, pressBeatCount, 2))
+            PlaySound(fxCoffeeHint);
+    }
+    if (state.result == RHYTHM_HIT && lastResult != RHYTHM_HIT)
+        PlaySound(fxQuickPour);
+        lastResult = state.result;
+    if (state.result == RHYTHM_IDLE && lastResult != RHYTHM_IDLE) {
+        lastResult = state.result;
+    }
 }
 
 MenuAction UpdateMenu(void) {

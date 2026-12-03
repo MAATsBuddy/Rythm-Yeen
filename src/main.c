@@ -34,6 +34,9 @@ int main(void) {
         LoadMusicStream("tutorial.mp3"),
         LoadMusicStream("CoffeMaker.mp3")
     };
+    Sound fxCoffeeHint = LoadSound("CoffeHint.mp3");
+    Sound fxQuickPour = LoadSound("PourFast.mp3");
+
     int musicCount = (int)(sizeof music / sizeof music[0]);
     int currentIndex = 0;
     Conductor cond = InitConductor(150);
@@ -41,6 +44,7 @@ int main(void) {
     PlayMusicStream(music[currentIndex]);
 
     while (!WindowShouldClose()) {
+
         float dt = GetFrameTime();
 
         if (scene == SCENE_MENU && UpdateMenu() == MENU_QUIT)
@@ -52,7 +56,7 @@ int main(void) {
         if (scene == SCENE_RHYTHM)
             UpdateTest(&cond, dt);
         else if (scene == SCENE_COFFEE_TUTORIAL)
-            UpdateTutorial(&cond, dt);
+            UpdateTutorial(&cond, dt, fxCoffeeHint, fxQuickPour);
 
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ONE)) {
             SwitchMusic(music, &currentIndex, 0, 150, &cond);
@@ -63,7 +67,7 @@ int main(void) {
             scene = SCENE_RHYTHM;
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_TWO)) {
-            SwitchMusic(music, &currentIndex, 2, 120, &cond);
+            SwitchMusic(music, &currentIndex, 2, 100, &cond);
             scene = SCENE_COFFEE_TUTORIAL;
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_THREE)) {
@@ -83,6 +87,8 @@ int main(void) {
 
     for (int i = 0; i < musicCount; i++)
         UnloadMusicStream(music[i]);
+    UnloadSound(fxCoffeeHint);
+    UnloadSound(fxQuickPour);
     CloseAudioDevice();
     CloseWindow();
     return 0;

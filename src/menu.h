@@ -12,6 +12,6 @@ typedef enum MenuAction {
 void DrawMenu(void);
 void DrawCoffeeTutorial(const Conductor cond, Music music);
 MenuAction UpdateMenu(void);
-void UpdateTutorial(Conductor *cond, float dt);
+void UpdateTutorial(Conductor *cond, float dt, Sound fxCoffeeHint, Sound fxQuickPour);
 
 #endif
