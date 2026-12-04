@@ -2,8 +2,11 @@
 #include "menu.h"
 #include "test.h"
 #include "rhythm.h"
+#include "main.h"
 
 #include "resource_dir.h"
+
+#define MAX_DRAWINGS 15
 
 enum {
     SCENE_RHYTHM = 0,
@@ -19,6 +22,35 @@ void SwitchMusic(Music music[], int *currentIndex, int index, int bpm, Conductor
     *currentIndex = index;
     PlayMusicStream(music[*currentIndex]);
     *cond = InitConductor(bpm);
+}
+
+void ChangeFrame(Drawing *drawings, int NewFrame) {
+    drawings->currentFrame = NewFrame;
+    drawings->frameCounter = 0;
+}
+
+void DrawDrawings(Drawing drawings[]) {
+    for (int i = 0; i < MAX_DRAWINGS; i++) {
+        if (drawings[i].active){
+            drawings[i].frameRec.x = drawings[i].currentFrame * drawings[i].frameWidth;
+            DrawTextureRec(drawings[i].texture, drawings[i].frameRec, drawings[i].position, WHITE);
+        }
+    }
+}
+
+void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D texture) {
+    for (int i = 0; i < MAX_DRAWINGS; i++) {
+        if (!drawings[i].active)
+            continue;
+        drawings[i].texture = texture;
+        drawings[i].position = position;
+        drawings[i].frames = frames;
+        drawings[i].frameWidth = (float)texture.width / frames;
+        drawings[i].frameRec = (Rectangle){0, 0, drawings[i].frameWidth, (float)texture.height / frames};
+        drawings[i].currentFrame = 0;
+        drawings[i].frameCounter = 0;
+        drawings[i].active = true;
+    }
 }
 
 int main(void) {
@@ -42,6 +74,9 @@ int main(void) {
     Conductor cond = InitConductor(150);
     SetTargetFPS(60);
     PlayMusicStream(music[currentIndex]);
+
+    Drawing drawings[MAX_DRAWINGS];
+    InitDrawings(drawings, (Vector2){100.0f, 100.0f}, 3, LoadTexture("Conveyor.png"));
 
     while (!WindowShouldClose()) {
 
@@ -82,6 +117,9 @@ int main(void) {
             DrawCoffeeTutorial(cond, music[currentIndex]);
         else
             DrawMenu();
+
+        DrawDrawings(drawings);
+
         EndDrawing();
     }
 
