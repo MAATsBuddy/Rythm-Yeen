@@ -8,14 +8,16 @@
 
 #define MAX_DRAWINGS 15
 
-enum {
+enum
+{
     SCENE_RHYTHM = 0,
     SCENE_MENU = 1,
     SCENE_COFFEE_TUTORIAL = 2,
     SCENE_COFFEE = 3
 };
 
-void SwitchMusic(Music music[], int *currentIndex, int index, int bpm, Conductor *cond) {
+void SwitchMusic(Music music[], int *currentIndex, int index, int bpm, Conductor *cond)
+{
     if (*currentIndex == index)
         return;
     StopMusicStream(music[*currentIndex]);
@@ -24,36 +26,43 @@ void SwitchMusic(Music music[], int *currentIndex, int index, int bpm, Conductor
     *cond = InitConductor(bpm);
 }
 
-void ChangeFrame(Drawing *drawings, int NewFrame) {
+void ChangeFrame(Drawing *drawings, int NewFrame)
+{
     drawings->currentFrame = NewFrame;
     drawings->frameCounter = 0;
 }
 
-void DrawDrawings(Drawing drawings[]) {
-    for (int i = 0; i < MAX_DRAWINGS; i++) {
-        if (drawings[i].active){
+void DrawDrawings(Drawing drawings[])
+{
+    for (int i = 0; i < MAX_DRAWINGS; i++)
+    {
+        if (drawings[i].active)
+        {
             drawings[i].frameRec.x = drawings[i].currentFrame * drawings[i].frameWidth;
             DrawTextureRec(drawings[i].texture, drawings[i].frameRec, drawings[i].position, WHITE);
         }
     }
 }
 
-void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D texture) {
-    for (int i = 0; i < MAX_DRAWINGS; i++) {
-        if (!drawings[i].active)
+void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D texture)
+{
+    for (int i = 0; i < MAX_DRAWINGS; i++)
+    {
+        if (drawings[i].active)
             continue;
         drawings[i].texture = texture;
         drawings[i].position = position;
         drawings[i].frames = frames;
         drawings[i].frameWidth = (float)texture.width / frames;
-        drawings[i].frameRec = (Rectangle){0, 0, drawings[i].frameWidth, (float)texture.height / frames};
+        drawings[i].frameRec = (Rectangle){0, 0, drawings[i].frameWidth, (float)texture.height};
         drawings[i].currentFrame = 0;
         drawings[i].frameCounter = 0;
         drawings[i].active = true;
     }
 }
 
-int main(void) {
+int main(void)
+{
     int scene = SCENE_MENU;
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
     InitWindow(800, 600, "Rythm Yeen (vs Doggies)");
@@ -64,8 +73,7 @@ int main(void) {
         LoadMusicStream("Train.mp3"),
         LoadMusicStream("Train2.mp3"),
         LoadMusicStream("tutorial.mp3"),
-        LoadMusicStream("CoffeMaker.mp3")
-    };
+        LoadMusicStream("CoffeMaker.mp3")};
     Sound fxCoffeeHint = LoadSound("CoffeHint.mp3");
     Sound fxQuickPour = LoadSound("PourFast.mp3");
 
@@ -76,9 +84,10 @@ int main(void) {
     PlayMusicStream(music[currentIndex]);
 
     Drawing drawings[MAX_DRAWINGS];
-    InitDrawings(drawings, (Vector2){100.0f, 100.0f}, 3, LoadTexture("Conveyor.png"));
+    InitDrawings(drawings, (Vector2){100.0f, 100.0f}, 3, LoadTexture("conveyor.png"));
 
-    while (!WindowShouldClose()) {
+    while (!WindowShouldClose())
+    {
 
         float dt = GetFrameTime();
 
@@ -93,19 +102,23 @@ int main(void) {
         else if (scene == SCENE_COFFEE_TUTORIAL)
             UpdateTutorial(&cond, dt, fxCoffeeHint, fxQuickPour);
 
-        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ONE)) {
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ONE))
+        {
             SwitchMusic(music, &currentIndex, 0, 150, &cond);
             scene = SCENE_MENU;
         }
-        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ZERO)) {
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ZERO))
+        {
             SwitchMusic(music, &currentIndex, 1, 120, &cond);
             scene = SCENE_RHYTHM;
         }
-        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_TWO)) {
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_TWO))
+        {
             SwitchMusic(music, &currentIndex, 2, 100, &cond);
             scene = SCENE_COFFEE_TUTORIAL;
         }
-        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_THREE)) {
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_THREE))
+        {
             SwitchMusic(music, &currentIndex, 3, 150, &cond);
             scene = SCENE_COFFEE;
         }
