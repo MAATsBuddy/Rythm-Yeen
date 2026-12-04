@@ -3,7 +3,6 @@
 static const int pressBeats[] = {4, 8};
 static const int pressBeatCount = (int)(sizeof pressBeats / sizeof pressBeats[0]);
 
-static int heardBeat = -1;
 static int lastResult = RHYTHM_IDLE;
 
 static RhythmState state = {
@@ -90,17 +89,12 @@ void UpdateTutorial(Conductor *cond, float dt, Sound fxCoffeeHint, Sound fxQuick
     SetSoundVolume(fxCoffeeHint, 1.6f);
     SetSoundVolume(fxQuickPour, 3.0f);
 
-    if (cond->beat != heardBeat) {
-        heardBeat = cond->beat;
-        if (RhythmTellLit(cond, pressBeats, pressBeatCount, 2))
-            PlaySound(fxCoffeeHint);
-    }
-    if (state.result == RHYTHM_HIT && lastResult != RHYTHM_HIT)
+    if (state.result == RHYTHM_HIT && lastResult != RHYTHM_HIT){
         PlaySound(fxQuickPour);
         lastResult = state.result;
-    if (state.result == RHYTHM_IDLE && lastResult != RHYTHM_IDLE) {
-        lastResult = state.result;
     }
+    if (state.result == RHYTHM_IDLE && lastResult != RHYTHM_IDLE)
+        lastResult = state.result;
 }
 
 MenuAction UpdateMenu(void) {
