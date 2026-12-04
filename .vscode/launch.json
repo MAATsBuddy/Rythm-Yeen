@@ -3,7 +3,7 @@
     "configurations": [
         {
             "name": "Debug",
-            "type": "lldb",
+            "type": "node",
             "request": "launch",
             "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}",
             "args": [],
@@ -15,7 +15,7 @@
         },
         {
             "name": "Debug NoPremake",
-            "type": "lldb",
+            "type": "node",
             "request": "launch",
             "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}",
             "args": [],
@@ -27,7 +27,7 @@
         },
         {
             "name": "Run Release",
-            "type": "lldb",
+            "type": "node",
             "request": "launch",
             "program": "${workspaceFolder}/bin/Release/${workspaceFolderBasename}",
             "args": [],
