@@ -5,10 +5,12 @@
 
 // One sprite. Frames sit side by side in the image, so one frame is
 // texture width divided by frames.
-typedef struct Drawing {
+typedef struct Drawing
+{
     bool active;
     Texture2D texture;
     Vector2 position;
+    float size;
     int frames;
     Rectangle frameRec;
     float frameWidth;
@@ -17,7 +19,7 @@ typedef struct Drawing {
 } Drawing;
 
 void DrawDrawings(Drawing drawings[]);
-void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D texture);
+void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D texture, float size);
 void ChangeFrame(Drawing *drawings, int NewFrame);
 
 #endif

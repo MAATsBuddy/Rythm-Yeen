@@ -39,12 +39,15 @@ void DrawDrawings(Drawing drawings[])
         if (drawings[i].active)
         {
             drawings[i].frameRec.x = drawings[i].currentFrame * drawings[i].frameWidth;
-            DrawTextureRec(drawings[i].texture, drawings[i].frameRec, drawings[i].position, WHITE);
+            Rectangle destRec = {drawings[i].position.x, drawings[i].position.y, drawings[i].frameRec.width * drawings[i].size, drawings[i].frameRec.height * drawings[i].size};
+            Vector2 origin = {(float)destRec.width / 2, (float)destRec.height / 2};
+            TraceLog(LOG_INFO, "%i ativo %d", i, drawings[i].active);
+            DrawTexturePro(drawings[i].texture, drawings[i].frameRec, destRec, origin, 0, WHITE);
         }
     }
 }
 
-void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D texture)
+void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D texture, float size)
 {
     for (int i = 0; i < MAX_DRAWINGS; i++)
     {
@@ -52,12 +55,21 @@ void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D te
             continue;
         drawings[i].texture = texture;
         drawings[i].position = position;
+        drawings[i].size = size;
         drawings[i].frames = frames;
         drawings[i].frameWidth = (float)texture.width / frames;
         drawings[i].frameRec = (Rectangle){0, 0, drawings[i].frameWidth, (float)texture.height};
         drawings[i].currentFrame = 0;
         drawings[i].frameCounter = 0;
         drawings[i].active = true;
+    }
+}
+
+void ClearDrawings(Drawing drawings[])
+{
+    for (int i = 0; i < MAX_DRAWINGS; i++)
+    {
+        drawings[i].active = false;
     }
 }
 
@@ -84,7 +96,8 @@ int main(void)
     PlayMusicStream(music[currentIndex]);
 
     Drawing drawings[MAX_DRAWINGS];
-    InitDrawings(drawings, (Vector2){100.0f, 100.0f}, 3, LoadTexture("conveyor.png"));
+
+    ClearDrawings(drawings);
 
     while (!WindowShouldClose())
     {
@@ -106,21 +119,28 @@ int main(void)
         {
             SwitchMusic(music, &currentIndex, 0, 150, &cond);
             scene = SCENE_MENU;
+            ClearDrawings(drawings);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ZERO))
         {
             SwitchMusic(music, &currentIndex, 1, 120, &cond);
             scene = SCENE_RHYTHM;
+            ClearDrawings(drawings);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_TWO))
         {
             SwitchMusic(music, &currentIndex, 2, 100, &cond);
             scene = SCENE_COFFEE_TUTORIAL;
+            ClearDrawings(drawings);
+            InitDrawings(drawings, (Vector2){600.0f, 320.0f}, 3, LoadTexture("Coffeer.png"), 5.0f);
+            InitDrawings(drawings, (Vector2){400.0f, 500.0f}, 3, LoadTexture("conveyor.png"), 5.0f);
+            InitDrawings(drawings, (Vector2){300.0f, 470.0f}, 3, LoadTexture("coffee.png"), 5.0f);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_THREE))
         {
             SwitchMusic(music, &currentIndex, 3, 150, &cond);
             scene = SCENE_COFFEE;
+            ClearDrawings(drawings);
         }
 
         BeginDrawing();
