@@ -41,7 +41,6 @@ void DrawDrawings(Drawing drawings[])
             drawings[i].frameRec.x = drawings[i].currentFrame * drawings[i].frameWidth;
             Rectangle destRec = {drawings[i].position.x, drawings[i].position.y, drawings[i].frameRec.width * drawings[i].size, drawings[i].frameRec.height * drawings[i].size};
             Vector2 origin = {(float)destRec.width / 2, (float)destRec.height / 2};
-            TraceLog(LOG_INFO, "%i ativo %d", i, drawings[i].active);
             DrawTexturePro(drawings[i].texture, drawings[i].frameRec, destRec, origin, 0, WHITE);
         }
     }
@@ -62,6 +61,7 @@ void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D te
         drawings[i].currentFrame = 0;
         drawings[i].frameCounter = 0;
         drawings[i].active = true;
+        break;
     }
 }
 
