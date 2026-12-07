@@ -3,8 +3,8 @@
 
 #include "raylib.h"
 
-// One sprite. Frames sit side by side in the image, so one frame is
-// texture width divided by frames.
+#define MAX_DRAWINGS 15
+
 typedef struct Drawing
 {
     bool active;

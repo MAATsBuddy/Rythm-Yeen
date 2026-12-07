@@ -3,16 +3,16 @@
 static const int pressBeats[] = {4, 8};
 static const int pressBeatCount = (int)(sizeof pressBeats / sizeof pressBeats[0]);
 
-static int lastResult = RHYTHM_IDLE;
+static int PourTime = 0;
 
 static RhythmState state = {
     .result = RHYTHM_IDLE,
     .resultTimer = 0,
     .waitingBeat = -1,
-    .judgedBeat = -1
-};
+    .judgedBeat = -1};
 
-static Rectangle QuitButton(void) {
+static Rectangle QuitButton(void)
+{
     Rectangle button = {0};
     button.width = 220.0f;
     button.height = 64.0f;
@@ -21,7 +21,8 @@ static Rectangle QuitButton(void) {
     return button;
 }
 
-void DrawMenu(void) {
+void DrawMenu(void)
+{
     Rectangle button = QuitButton();
     Vector2 mouse = GetMousePosition();
     bool hover = CheckCollisionPointRec(mouse, button);
@@ -44,7 +45,8 @@ void DrawMenu(void) {
              (int)(button.y + (button.height - quitSize) / 2.0f), quitSize, RAYWHITE);
 }
 
-void DrawCoffeeTutorial(const Conductor cond, Music music) {
+void DrawCoffeeTutorial(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[])
+{
     ClearBackground(DARKBLUE);
     DrawText("Café da manhã", 10, 10, 40, RAYWHITE);
     DrawText("As hienas não podem começar o dia sem um", 10, 60, 30, RAYWHITE);
@@ -52,28 +54,58 @@ void DrawCoffeeTutorial(const Conductor cond, Music music) {
     DrawText("Aperte Z na quarta batida para encher os copos", 10, 160, 30, RAYWHITE);
     DrawText("de café", 10, 200, 30, RAYWHITE);
 
+    ClearBackground(GRAY);
+
     bool onTime = RhythmInWindow(&cond, pressBeats, pressBeatCount);
     Color circle = BLUE;
     Color letter = RAYWHITE;
     const char *judge = "";
 
-    for (int step = 0; step < 3; step++) {
+    for (int step = 0; step < 3; step++)
+    {
         bool isTell = RhythmTellLit(&cond, pressBeats, pressBeatCount, 3 - step);
-        DrawCircle(280 + step * 80, 500, 30, isTell ? ORANGE : BLUE);
+        DrawCircle(230 + step * 80, 450, 30, isTell ? ORANGE : BLUE);
     }
 
-    if (state.result == RHYTHM_HIT) {
+    if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 3) && passUp == 1)
+    {
+        InitDrawings(drawings, (Vector2){345.0f, 520.0f}, 3, texture[2], 3.0f);
+        passUp = 0;
+    }
+    if (!RhythmTellLit(&cond, pressBeats, pressBeatCount, 3))
+        passUp = 1;
+
+    for (int i = 0; i < MAX_DRAWINGS; i++)
+    {
+        if (drawings[i].texture.id == texture[2].id)
+        {
+            drawings[i].position.x += 3;
+        }
+    }
+
+    if (PourTime > 0)
+    {
+        PourTime -= 1;
+        DrawLineEx((Vector2){650.0f, 350.0f}, (Vector2){650.0f, 520.0f}, 3, BROWN);
+    }
+
+    if (state.result == RHYTHM_HIT)
+    {
         circle = YELLOW;
         letter = BLACK;
-    } else if (state.result == RHYTHM_OFFBEAT || state.result == RHYTHM_MISS) {
+    }
+    else if (state.result == RHYTHM_OFFBEAT || state.result == RHYTHM_MISS)
+    {
         circle = RED;
-    } else if (onTime) {
+    }
+    else if (onTime)
+    {
         circle = ORANGE;
         letter = BLACK;
     }
 
-    DrawCircle(520, 500, 30, circle);
-    DrawText("Z", 520 - MeasureText("Z", 20) / 2, 500, 20, letter);
+    DrawCircle(470, 450, 30, circle);
+    DrawText("Z", 470 - MeasureText("Z", 20) / 2, 450, 20, letter);
 
     if (state.result == RHYTHM_HIT || state.result == RHYTHM_OFFBEAT)
         judge = TextFormat("%+.0f ms", cond.inputDiff * 1000.0f);
@@ -81,23 +113,24 @@ void DrawCoffeeTutorial(const Conductor cond, Music music) {
         judge = "miss";
 
     if (judge[0] != '\0')
-        DrawText(judge, 550 - MeasureText(judge, 20) / 2, 460, 20, BLACK);
+        DrawText(judge, 500 - MeasureText(judge, 20) / 2, 410, 20, BLACK);
 }
 
-void UpdateTutorial(Conductor *cond, float dt, Sound fxCoffeeHint, Sound fxQuickPour) {
+void UpdateTutorial(Conductor *cond, float dt, Sound fxCoffeeHint, Sound fxQuickPour)
+{
     RhythmUpdate(&state, cond, pressBeats, pressBeatCount, dt);
     SetSoundVolume(fxCoffeeHint, 1.6f);
     SetSoundVolume(fxQuickPour, 3.0f);
 
-    if (state.result == RHYTHM_HIT && lastResult != RHYTHM_HIT){
+    if (IsKeyPressed(KEY_Z))
+    {
         PlaySound(fxQuickPour);
-        lastResult = state.result;
+        PourTime = 5;
     }
-    if (state.result == RHYTHM_IDLE && lastResult != RHYTHM_IDLE)
-        lastResult = state.result;
 }
 
-MenuAction UpdateMenu(void) {
+MenuAction UpdateMenu(void)
+{
     if (CheckCollisionPointRec(GetMousePosition(), QuitButton()) &&
         IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
         return MENU_QUIT;

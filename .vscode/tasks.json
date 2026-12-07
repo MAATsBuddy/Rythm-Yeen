@@ -12,6 +12,7 @@
                 "menu.c",
                 "rhythm.c",
                 "test.c",
+                "game.c",
                 "-o",
                 "${fileDirname}/${fileBasenameNoExtension}",
                 "-lraylib",

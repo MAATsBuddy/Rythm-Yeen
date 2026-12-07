@@ -9,14 +9,15 @@ static RhythmState state = {
     .result = RHYTHM_IDLE,
     .resultTimer = 0,
     .waitingBeat = -1,
-    .judgedBeat = -1
-};
+    .judgedBeat = -1};
 
-void UpdateTest(Conductor *cond, float dt) {
+void UpdateTest(Conductor *cond, float dt)
+{
     RhythmUpdate(&state, cond, pressBeats, pressBeatCount, dt);
 }
 
-void DrawTest(const Conductor cond, Music music) {
+void DrawTest(const Conductor cond, Music music)
+{
     bool onTime = RhythmInWindow(&cond, pressBeats, pressBeatCount);
     float played = GetMusicTimePlayed(music) / GetMusicTimeLength(music);
     Color circle = DARKBLUE;
@@ -40,17 +41,23 @@ void DrawTest(const Conductor cond, Music music) {
     DrawRectangle(200, 100, 400, 12, LIGHTGRAY);
     DrawRectangle(200, 100, (int)(played * 400.0f), 12, MAROON);
 
-    for (int step = 0; step < 3; step++) {
+    for (int step = 0; step < 3; step++)
+    {
         bool isTell = RhythmTellLit(&cond, pressBeats, pressBeatCount, 3 - step);
         DrawCircle(250 + step * 100, 400, 40, isTell ? ORANGE : DARKBLUE);
     }
 
-    if (state.result == RHYTHM_HIT) {
+    if (state.result == RHYTHM_HIT)
+    {
         circle = YELLOW;
         letter = BLACK;
-    } else if (state.result == RHYTHM_OFFBEAT || state.result == RHYTHM_MISS) {
+    }
+    else if (state.result == RHYTHM_OFFBEAT || state.result == RHYTHM_MISS)
+    {
         circle = RED;
-    } else if (onTime) {
+    }
+    else if (onTime)
+    {
         circle = ORANGE;
         letter = BLACK;
     }

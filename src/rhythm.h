@@ -4,7 +4,8 @@
 #include "raylib.h"
 
 // Where the song is, measured in beats. Beat 0 is the first beat.
-typedef struct Conductor {
+typedef struct Conductor
+{
     int bpm;
     float crotchet;
     float songPos;
@@ -14,19 +15,23 @@ typedef struct Conductor {
 } Conductor;
 
 // One rhythm game's score for the beat it is currently judging.
-typedef struct RhythmState {
+typedef struct RhythmState
+{
     int result;
     float resultTimer;
     int waitingBeat;
     int judgedBeat;
 } RhythmState;
 
-enum {
+enum
+{
     RHYTHM_IDLE = 0,
     RHYTHM_HIT = 1,
     RHYTHM_OFFBEAT = 2,
     RHYTHM_MISS = 3
 };
+
+extern bool passUp;
 
 Conductor InitConductor(int bpm);
 void UpdateConductor(Conductor *cond, Music music);

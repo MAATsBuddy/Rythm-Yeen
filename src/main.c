@@ -1,12 +1,10 @@
 #include "raylib.h"
 #include "menu.h"
 #include "test.h"
-#include "rhythm.h"
 #include "main.h"
+#include "game.h"
 
 #include "resource_dir.h"
-
-#define MAX_DRAWINGS 15
 
 enum
 {
@@ -73,6 +71,13 @@ void ClearDrawings(Drawing drawings[])
     }
 }
 
+void ChangeScene(Conductor *cond, int *scene, Drawing drawings[], Music music[], int *curIndex, int newIndex, int bpm, int newScene)
+{
+    SwitchMusic(music, curIndex, newIndex, bpm, cond);
+    *scene = newScene;
+    ClearDrawings(drawings);
+}
+
 int main(void)
 {
     int scene = SCENE_MENU;
@@ -81,11 +86,17 @@ int main(void)
     InitAudioDevice();
     SearchAndSetResourceDir("resources");
 
-    Music music[] = {
-        LoadMusicStream("Train.mp3"),
-        LoadMusicStream("Train2.mp3"),
-        LoadMusicStream("tutorial.mp3"),
-        LoadMusicStream("CoffeMaker.mp3")};
+    Texture2D texture[20];
+
+    texture[0] = LoadTexture("Coffeer.png");
+    texture[1] = LoadTexture("conveyor.png");
+    texture[2] = LoadTexture("coffee.png");
+
+    Music music[] = {LoadMusicStream("Train.mp3"),
+                     LoadMusicStream("Train2.mp3"),
+                     LoadMusicStream("tutorial.mp3"),
+                     LoadMusicStream("CoffeMaker.mp3")};
+
     Sound fxCoffeeHint = LoadSound("CoffeHint.mp3");
     Sound fxQuickPour = LoadSound("PourFast.mp3");
 
@@ -114,42 +125,50 @@ int main(void)
             UpdateTest(&cond, dt);
         else if (scene == SCENE_COFFEE_TUTORIAL)
             UpdateTutorial(&cond, dt, fxCoffeeHint, fxQuickPour);
+        else if (scene == SCENE_COFFEE)
+            UpdateCoffee(&cond, dt, fxQuickPour);
 
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ONE))
         {
-            SwitchMusic(music, &currentIndex, 0, 150, &cond);
-            scene = SCENE_MENU;
-            ClearDrawings(drawings);
+            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ZERO))
         {
-            SwitchMusic(music, &currentIndex, 1, 120, &cond);
-            scene = SCENE_RHYTHM;
-            ClearDrawings(drawings);
+            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 1, 120, SCENE_RHYTHM);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_TWO))
         {
-            SwitchMusic(music, &currentIndex, 2, 100, &cond);
-            scene = SCENE_COFFEE_TUTORIAL;
-            ClearDrawings(drawings);
-            InitDrawings(drawings, (Vector2){600.0f, 320.0f}, 3, LoadTexture("Coffeer.png"), 5.0f);
-            InitDrawings(drawings, (Vector2){400.0f, 500.0f}, 3, LoadTexture("conveyor.png"), 5.0f);
-            InitDrawings(drawings, (Vector2){300.0f, 470.0f}, 3, LoadTexture("coffee.png"), 5.0f);
+            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 2, 100, SCENE_COFFEE_TUTORIAL);
+            InitDrawings(drawings, (Vector2){650.0f, 340.0f}, 3, texture[0], 5.0f);
+            InitDrawings(drawings, (Vector2){400.0f, 550.0f}, 3, texture[1], 6.0f);
+            InitDrawings(drawings, (Vector2){620.0f, 550.0f}, 3, texture[1], 6.0f);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_THREE))
         {
-            SwitchMusic(music, &currentIndex, 3, 150, &cond);
-            scene = SCENE_COFFEE;
-            ClearDrawings(drawings);
+            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 3, 150, SCENE_COFFEE);
+            InitDrawings(drawings, (Vector2){650.0f, 100.0f}, 3, texture[0], 5.0f);
+            InitDrawings(drawings, (Vector2){40.0f, 350.0f}, 3, texture[1], 6.0f);
+            InitDrawings(drawings, (Vector2){240.0f, 350.0f}, 3, texture[1], 6.0f);
+            InitDrawings(drawings, (Vector2){440.0f, 350.0f}, 3, texture[1], 6.0f);
+            InitDrawings(drawings, (Vector2){640.0f, 350.0f}, 3, texture[1], 6.0f);
         }
 
         BeginDrawing();
-        if (scene == SCENE_RHYTHM)
+        switch (scene)
+        {
+        case SCENE_RHYTHM:
             DrawTest(cond, music[currentIndex]);
-        else if (scene == SCENE_COFFEE_TUTORIAL)
-            DrawCoffeeTutorial(cond, music[currentIndex]);
-        else
+            break;
+        case SCENE_COFFEE_TUTORIAL:
+            DrawCoffeeTutorial(cond, music[currentIndex], drawings, texture);
+            break;
+        case SCENE_COFFEE:
+            DrawCoffee(cond, music[currentIndex], drawings, texture);
+            break;
+        default:
             DrawMenu();
+            break;
+        }
 
         DrawDrawings(drawings);
 
@@ -158,6 +177,8 @@ int main(void)
 
     for (int i = 0; i < musicCount; i++)
         UnloadMusicStream(music[i]);
+    for (int i = 0; i < musicCount; i++)
+        UnloadTexture(texture[i]);
     UnloadSound(fxCoffeeHint);
     UnloadSound(fxQuickPour);
     CloseAudioDevice();
