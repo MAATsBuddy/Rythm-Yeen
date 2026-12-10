@@ -122,7 +122,11 @@ int main(void)
         else if (scene == SCENE_COFFEE_TUTORIAL)
             UpdateTutorial(&cond, dt, fxCoffeeHint, fxQuickPour);
         else if (scene == SCENE_COFFEE)
+        {
             UpdateCoffee(&cond, dt, fxQuickPour);
+            if (cond.beat > 121)
+                ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
+        }
 
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ONE))
         {

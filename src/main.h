@@ -18,6 +18,14 @@ typedef struct Drawing
     float frameCounter;
 } Drawing;
 
+typedef struct Score
+{
+    int currentScore;
+    int CoffeeHighScore;
+    int PunchHighScore;
+    int IntelHighScore;
+} Score;
+
 void DrawDrawings(Drawing drawings[]);
 void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D texture, float size);
 
