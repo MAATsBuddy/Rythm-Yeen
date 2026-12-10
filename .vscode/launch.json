@@ -1,41 +1,60 @@
 {
-    "version": "0.2.0",
-    "configurations": [
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "windows": {
+        "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}.exe"
+      },
+      "preLaunchTask": "build debug"
+    },
+    {
+      "name": "Debug NoPremake",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "windows": {
+        "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}.exe"
+      },
+      "preLaunchTask": "build debug no premake"
+    },
+    {
+      "name": "Run Release",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/bin/Release/${workspaceFolderBasename}",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "windows": {
+        "program": "${workspaceFolder}/bin/Release/${workspaceFolderBasename}.exe"
+      },
+      "preLaunchTask": "build release"
+    },
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "cppdbg",
+      "request": "launch",
+      "args": [],
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "cwd": "/home/seiji/Projects/Rythm-Yeen/src",
+      "program": "/home/seiji/Projects/Rythm-Yeen/src/build/Debug/outDebug",
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "setupCommands": [
         {
-            "name": "Debug",
-            "type": "node",
-            "request": "launch",
-            "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}",
-            "args": [],
-            "cwd": "${workspaceFolder}",
-            "windows": {
-                "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}.exe"
-            },
-            "preLaunchTask": "build debug"
-        },
-        {
-            "name": "Debug NoPremake",
-            "type": "node",
-            "request": "launch",
-            "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}",
-            "args": [],
-            "cwd": "${workspaceFolder}",
-            "windows": {
-                "program": "${workspaceFolder}/bin/Debug/${workspaceFolderBasename}.exe"
-            },
-            "preLaunchTask": "build debug no premake"
-        },
-        {
-            "name": "Run Release",
-            "type": "node",
-            "request": "launch",
-            "program": "${workspaceFolder}/bin/Release/${workspaceFolderBasename}",
-            "args": [],
-            "cwd": "${workspaceFolder}",
-            "windows": {
-                "program": "${workspaceFolder}/bin/Release/${workspaceFolderBasename}.exe"
-            },
-            "preLaunchTask": "build release"
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
         }
-    ]
+      ]
+    }
+  ]
 }

@@ -29,9 +29,9 @@ void DrawTest(const Conductor cond, Music music)
 
     ClearBackground(BLUE);
 
-    DrawText(TextFormat("beat: %d\ncrochet: %.2f\nplayed: %.2f\ndiff: %+.0f ms",
+    DrawText(TextFormat("beat: %d\ncrochet: %.2f\nplayed: %.2f\ndiff: %+.0f ms\nhitPulse: %d",
                         cond.beat, cond.crotchet, GetMusicTimePlayed(music),
-                        cond.inputDiff * 1000.0f),
+                        cond.inputDiff * 1000.0f, state.hitPulse),
              10, 10, 20, BLACK);
 
     DrawText(TextFormat("%02.0f:%02d", GetMusicTimePlayed(music) / 60,

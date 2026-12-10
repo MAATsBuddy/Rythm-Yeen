@@ -1,7 +1,7 @@
 #include "game.h"
 
 static const int pressBeats[] = {
-    12, 20, 24, 30, 34, 42, 46, 54, 58, 62, 66, 70, 72, 74, 76, 78, 80, 90, 94, 98, 102};
+    12, 20, 24, 30, 34, 42, 46, 54, 58, 62, 66, 70, 72, 74, 76, 78, 80, 90, 94, 98, 102, 108, 109};
 static const int pressBeatCount = (int)(sizeof pressBeats / sizeof pressBeats[0]);
 
 static int PourTime = 0;
@@ -27,7 +27,7 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
 
     if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 3) && passUp)
     {
-        InitDrawings(drawings, (Vector2){220.0f, 300.0f}, 3, texture[2], 4.0f);
+        InitDrawings(drawings, (Vector2){216.0f, 300.0f}, 3, texture[2], 4.0f);
         passUp = 0;
     }
     if (!RhythmTellLit(&cond, pressBeats, pressBeatCount, 3))
@@ -35,12 +35,31 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
 
     for (int i = 0; i < MAX_DRAWINGS; i++)
     {
-        if (drawings[i].texture.id == texture[2].id && drawings[i].active)
+        if (!drawings[i].active)
+            continue;
+        if (drawings[i].texture.id == texture[2].id)
         {
             drawings[i].position.x += 6;
-            if (drawings[i].position.x > (GetScreenWidth() + 30.0f))
+            if (drawings[i].position.x > (GetScreenWidth() + 50.0f))
                 drawings[i].active = false;
+            if (state.hitPulse && drawings[i].position.x > 550 && drawings[i].position.x < 750)
+            {
+                if (state.result == RHYTHM_HIT) 
+                    drawings[i].currentFrame = 1;
+                if (state.result == RHYTHM_OFFBEAT)
+                    drawings[i].currentFrame = 2;
+            }
         }
+        if (drawings[i].texture.id == texture[1].id)
+        {
+            drawings[i].frameCounter += GetFrameTime();
+            if (drawings[i].frameCounter >= 0.01f)
+            {
+                drawings[i].currentFrame = (drawings[i].currentFrame + 1) % drawings[i].frames;
+                drawings[i].frameCounter = 0;
+            }
+        }
+        
     }
 
     if (PourTime > 0)
@@ -87,6 +106,6 @@ void UpdateCoffee(Conductor *cond, float dt, Sound fxQuickPour)
     if (IsKeyPressed(KEY_Z))
     {
         PlaySound(fxQuickPour);
-        PourTime = 5;
+        PourTime = 3;
     }
 }

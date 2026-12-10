@@ -28,7 +28,7 @@ void UpdateConductor(Conductor *cond, Music music)
 
 static float HitWindow(const Conductor *cond)
 {
-    return cond->crotchet * 0.25f;
+    return cond->crotchet * 0.3f;
 }
 
 static Press NearestPress(const Conductor *cond, const int *beats, int beatCount)
@@ -79,6 +79,7 @@ void RhythmUpdate(RhythmState *state, Conductor *cond, const int *beats, int bea
         state->resultTimer = 0;
     }
 
+    state->hitPulse = false;
     if (IsKeyPressed(KEY_Z))
     {
         cond->inputDiff = beat.secondsFromBeat;
@@ -89,6 +90,7 @@ void RhythmUpdate(RhythmState *state, Conductor *cond, const int *beats, int bea
             state->judgedBeat = beat.index;
             state->waitingBeat = -1;
         }
+        state->hitPulse = true;
     }
 
     if (state->waitingBeat >= 0)

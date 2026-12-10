@@ -24,12 +24,6 @@ void SwitchMusic(Music music[], int *currentIndex, int index, int bpm, Conductor
     *cond = InitConductor(bpm);
 }
 
-void ChangeFrame(Drawing *drawings, int NewFrame)
-{
-    drawings->currentFrame = NewFrame;
-    drawings->frameCounter = 0;
-}
-
 void DrawDrawings(Drawing drawings[])
 {
     for (int i = 0; i < MAX_DRAWINGS; i++)
@@ -80,6 +74,8 @@ void ChangeScene(Conductor *cond, int *scene, Drawing drawings[], Music music[],
 
 int main(void)
 {
+    Vector2 cursorPosition;
+
     int scene = SCENE_MENU;
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
     InitWindow(800, 600, "Rythm Yeen (vs Doggies)");
@@ -172,6 +168,9 @@ int main(void)
 
         DrawDrawings(drawings);
 
+        cursorPosition = GetMousePosition();
+        DrawText(TextFormat("Cursor Position: %.0f, %.0f", cursorPosition.x, cursorPosition.y), 10, 10, 20, WHITE);
+        
         EndDrawing();
     }
 

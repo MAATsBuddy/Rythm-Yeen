@@ -15,11 +15,10 @@ typedef struct Drawing
     Rectangle frameRec;
     float frameWidth;
     int currentFrame;
-    int frameCounter;
+    float frameCounter;
 } Drawing;
 
 void DrawDrawings(Drawing drawings[]);
 void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D texture, float size);
-void ChangeFrame(Drawing *drawings, int NewFrame);
 
 #endif

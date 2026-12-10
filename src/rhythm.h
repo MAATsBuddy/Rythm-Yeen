@@ -18,6 +18,7 @@ typedef struct Conductor
 typedef struct RhythmState
 {
     int result;
+    bool hitPulse;
     float resultTimer;
     int waitingBeat;
     int judgedBeat;
