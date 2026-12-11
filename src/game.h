@@ -6,6 +6,8 @@
 #include "main.h"
 
 void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[]);
-void UpdateCoffee(Conductor *cond, float dt, Sound fxQuickPour);
+void DrawWork(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[]);
+void UpdateCoffee(Conductor *cond, float dt, Sound fxQuickPour, Sound fxCoffeeHint);
+void UpdateWork(Conductor *cond, float dt, Sound fxQuickPour, Sound fxCoffeeHint);
 
 #endif

@@ -11,7 +11,9 @@ enum
     SCENE_RHYTHM = 0,
     SCENE_MENU = 1,
     SCENE_COFFEE_TUTORIAL = 2,
-    SCENE_COFFEE = 3
+    SCENE_COFFEE = 3,
+    SCENE_WORK_TUTORIAL = 4,
+    SCENE_WORK
 };
 
 void SwitchMusic(Music music[], int *currentIndex, int index, int bpm, Conductor *cond)
@@ -87,13 +89,15 @@ int main(void)
     texture[0] = LoadTexture("Coffeer.png");
     texture[1] = LoadTexture("conveyor.png");
     texture[2] = LoadTexture("coffee.png");
+    texture[3] = LoadTexture("bg_tutorial.png");
 
     Music music[] = {LoadMusicStream("Train.mp3"),
                      LoadMusicStream("Train2.mp3"),
                      LoadMusicStream("tutorial.mp3"),
-                     LoadMusicStream("CoffeMaker.mp3")};
+                     LoadMusicStream("CoffeMaker.mp3"),
+                     LoadMusicStream("pushup.mp3")};
 
-    Sound fxCoffeeHint = LoadSound("CoffeHint.mp3");
+    Sound fxCoffeeHint = LoadSound("CoffeHint.wav");
     Sound fxQuickPour = LoadSound("PourFast.mp3");
 
     int musicCount = (int)(sizeof music / sizeof music[0]);
@@ -119,12 +123,16 @@ int main(void)
 
         if (scene == SCENE_RHYTHM)
             UpdateTest(&cond, dt);
-        else if (scene == SCENE_COFFEE_TUTORIAL)
-            UpdateTutorial(&cond, dt, fxCoffeeHint, fxQuickPour);
         else if (scene == SCENE_COFFEE)
         {
-            UpdateCoffee(&cond, dt, fxQuickPour);
-            if (cond.beat > 121)
+            UpdateCoffee(&cond, dt, fxQuickPour, fxCoffeeHint);
+            if (cond.beat > 120)
+                ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
+        }
+        else if (scene == SCENE_WORK)
+        {
+            UpdateCoffee(&cond, dt, fxQuickPour, fxCoffeeHint);
+            if (cond.beat > 120)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
 
@@ -146,14 +154,32 @@ int main(void)
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_THREE))
         {
             ChangeScene(&cond, &scene, drawings, music, &currentIndex, 3, 150, SCENE_COFFEE);
+            InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 1, texture[3], 4.0f);
             InitDrawings(drawings, (Vector2){650.0f, 100.0f}, 3, texture[0], 5.0f);
             InitDrawings(drawings, (Vector2){40.0f, 350.0f}, 3, texture[1], 6.0f);
             InitDrawings(drawings, (Vector2){240.0f, 350.0f}, 3, texture[1], 6.0f);
             InitDrawings(drawings, (Vector2){440.0f, 350.0f}, 3, texture[1], 6.0f);
             InitDrawings(drawings, (Vector2){640.0f, 350.0f}, 3, texture[1], 6.0f);
         }
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_FOUR))
+        {
+            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 2, 100, SCENE_WORK_TUTORIAL);
+        }
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_FIVE))
+        {
+            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 4, 150, SCENE_WORK);
+            InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 3, texture[2], 4.0f);
+            InitDrawings(drawings, (Vector2){500.0f, 300.0f}, 3, texture[2], 4.0f);
+            InitDrawings(drawings, (Vector2){600.0f, 300.0f}, 3, texture[2], 4.0f);
+            InitDrawings(drawings, (Vector2){500.0f, 500.0f}, 3, texture[2], 4.0f);
+            InitDrawings(drawings, (Vector2){600.0f, 500.0f}, 3, texture[2], 4.0f);
+            InitDrawings(drawings, (Vector2){400.0f, 500.0f}, 3, texture[0], 2.0f);
+        }
 
         BeginDrawing();
+
+        DrawDrawings(drawings);
+
         switch (scene)
         {
         case SCENE_RHYTHM:
@@ -164,17 +190,22 @@ int main(void)
             break;
         case SCENE_COFFEE:
             DrawCoffee(cond, music[currentIndex], drawings, texture);
+            DrawText("Z", 580 - MeasureText("Z", 20) / 2, 130, 20, RAYWHITE);
+            break;
+        case SCENE_WORK_TUTORIAL:
+            DrawWorkTutorial(cond, music[currentIndex], drawings, texture);
+            break;
+        case SCENE_WORK:
+            DrawWork(cond, music[currentIndex], drawings, texture);
             break;
         default:
             DrawMenu();
             break;
         }
 
-        DrawDrawings(drawings);
-
         cursorPosition = GetMousePosition();
         DrawText(TextFormat("Cursor Position: %.0f, %.0f", cursorPosition.x, cursorPosition.y), 10, 10, 20, WHITE);
-        
+
         EndDrawing();
     }
 

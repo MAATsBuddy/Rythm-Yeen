@@ -77,16 +77,44 @@ void DrawCoffeeTutorial(const Conductor cond, Music music, Drawing drawings[], T
 
     for (int i = 0; i < MAX_DRAWINGS; i++)
     {
+        if (!drawings[i].active)
+            continue;
         if (drawings[i].texture.id == texture[2].id)
         {
             drawings[i].position.x += 3;
+            if (drawings[i].position.x > (GetScreenWidth() + 50.0f))
+                drawings[i].active = false;
+            if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 0) && drawings[i].position.x > 550 && drawings[i].position.x < 750)
+            {
+                if (state.result == RHYTHM_HIT)
+                    drawings[i].currentFrame = 1;
+                if (state.result == RHYTHM_OFFBEAT)
+                    drawings[i].currentFrame = 2;
+            }
         }
-    }
-
-    if (PourTime > 0)
-    {
-        PourTime -= 1;
-        DrawLineEx((Vector2){650.0f, 350.0f}, (Vector2){650.0f, 520.0f}, 3, BROWN);
+        if (drawings[i].texture.id == texture[1].id)
+        {
+            drawings[i].frameCounter += GetFrameTime();
+            if (drawings[i].frameCounter >= 0.02f)
+            {
+                drawings[i].currentFrame = (drawings[i].currentFrame + 1) % drawings[i].frames;
+                drawings[i].frameCounter = 0;
+            }
+        }
+        if (drawings[i].texture.id == texture[0].id)
+        {
+            if (PourTime <= 0)
+                drawings[i].currentFrame = 0;
+            if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 1))
+            {
+                drawings[i].currentFrame = 1;
+            }
+            if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 0))
+            {
+                drawings[i].currentFrame = 2;
+                DrawLineEx((Vector2){650.0f, 440.0f}, (Vector2){650.0f, 505.0f}, 3, BROWN);
+            }
+        }
     }
 
     if (state.result == RHYTHM_HIT)
@@ -116,17 +144,103 @@ void DrawCoffeeTutorial(const Conductor cond, Music music, Drawing drawings[], T
         DrawText(judge, 500 - MeasureText(judge, 20) / 2, 410, 20, BLACK);
 }
 
-void UpdateTutorial(Conductor *cond, float dt, Sound fxCoffeeHint, Sound fxQuickPour)
+void DrawWorkTutorial(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[])
 {
-    RhythmUpdate(&state, cond, pressBeats, pressBeatCount, dt);
-    SetSoundVolume(fxCoffeeHint, 1.6f);
-    SetSoundVolume(fxQuickPour, 3.0f);
+    ClearBackground(DARKBLUE);
+    DrawText("Café da manhã", 10, 10, 40, RAYWHITE);
+    DrawText("As hienas não podem começar o dia sem um", 10, 60, 30, RAYWHITE);
+    DrawText("café feito pela unica maquina de café, você!", 10, 100, 30, RAYWHITE);
+    DrawText("Aperte Z na quarta batida para encher os copos", 10, 160, 30, RAYWHITE);
+    DrawText("de café", 10, 200, 30, RAYWHITE);
 
-    if (IsKeyPressed(KEY_Z))
+    ClearBackground(GRAY);
+
+    bool onTime = RhythmInWindow(&cond, pressBeats, pressBeatCount);
+    Color circle = BLUE;
+    Color letter = RAYWHITE;
+    const char *judge = "";
+
+    for (int step = 0; step < 3; step++)
     {
-        PlaySound(fxQuickPour);
-        PourTime = 5;
+        bool isTell = RhythmTellLit(&cond, pressBeats, pressBeatCount, 3 - step);
+        DrawCircle(230 + step * 80, 450, 30, isTell ? ORANGE : BLUE);
     }
+
+    if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 3) && passUp == 1)
+    {
+        InitDrawings(drawings, (Vector2){345.0f, 520.0f}, 3, texture[2], 3.0f);
+        passUp = 0;
+    }
+    if (!RhythmTellLit(&cond, pressBeats, pressBeatCount, 3))
+        passUp = 1;
+
+    for (int i = 0; i < MAX_DRAWINGS; i++)
+    {
+        if (!drawings[i].active)
+            continue;
+        if (drawings[i].texture.id == texture[2].id)
+        {
+            drawings[i].position.x += 3;
+            if (drawings[i].position.x > (GetScreenWidth() + 50.0f))
+                drawings[i].active = false;
+            if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 0) && drawings[i].position.x > 550 && drawings[i].position.x < 750)
+            {
+                if (state.result == RHYTHM_HIT)
+                    drawings[i].currentFrame = 1;
+                if (state.result == RHYTHM_OFFBEAT)
+                    drawings[i].currentFrame = 2;
+            }
+        }
+        if (drawings[i].texture.id == texture[1].id)
+        {
+            drawings[i].frameCounter += GetFrameTime();
+            if (drawings[i].frameCounter >= 0.02f)
+            {
+                drawings[i].currentFrame = (drawings[i].currentFrame + 1) % drawings[i].frames;
+                drawings[i].frameCounter = 0;
+            }
+        }
+        if (drawings[i].texture.id == texture[0].id)
+        {
+            if (PourTime <= 0)
+                drawings[i].currentFrame = 0;
+            if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 1))
+            {
+                drawings[i].currentFrame = 1;
+            }
+            if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 0))
+            {
+                drawings[i].currentFrame = 2;
+                DrawLineEx((Vector2){650.0f, 440.0f}, (Vector2){650.0f, 505.0f}, 3, BROWN);
+            }
+        }
+    }
+
+    if (state.result == RHYTHM_HIT)
+    {
+        circle = YELLOW;
+        letter = BLACK;
+    }
+    else if (state.result == RHYTHM_OFFBEAT || state.result == RHYTHM_MISS)
+    {
+        circle = RED;
+    }
+    else if (onTime)
+    {
+        circle = ORANGE;
+        letter = BLACK;
+    }
+
+    DrawCircle(470, 450, 30, circle);
+    DrawText("Z", 470 - MeasureText("Z", 20) / 2, 450, 20, letter);
+
+    if (state.result == RHYTHM_HIT || state.result == RHYTHM_OFFBEAT)
+        judge = TextFormat("%+.0f ms", cond.inputDiff * 1000.0f);
+    else if (state.result == RHYTHM_MISS)
+        judge = "miss";
+
+    if (judge[0] != '\0')
+        DrawText(judge, 500 - MeasureText(judge, 20) / 2, 410, 20, BLACK);
 }
 
 MenuAction UpdateMenu(void)

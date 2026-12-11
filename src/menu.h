@@ -13,7 +13,6 @@ typedef enum MenuAction
 
 void DrawMenu(void);
 void DrawCoffeeTutorial(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[]);
+void DrawWorkTutorial(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[]);
 MenuAction UpdateMenu(void);
-void UpdateTutorial(Conductor *cond, float dt, Sound fxCoffeeHint, Sound fxQuickPour);
-
 #endif
