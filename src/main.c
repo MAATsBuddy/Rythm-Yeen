@@ -77,6 +77,8 @@ void ChangeScene(Conductor *cond, int *scene, Drawing drawings[], Music music[],
 int main(void)
 {
     Vector2 cursorPosition;
+    int beatStored[50];
+    int lastBeatStored = 0;
 
     int scene = SCENE_MENU;
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
@@ -132,7 +134,7 @@ int main(void)
         else if (scene == SCENE_WORK)
         {
             UpdateWork(&cond, dt, fxQuickPour, fxCoffeeHint);
-            if (cond.beat > 120)
+            if (cond.beat > 98)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
 
@@ -204,7 +206,16 @@ int main(void)
         }
 
         cursorPosition = GetMousePosition();
-        DrawText(TextFormat("Cursor Position: %.0f, %.0f\nBeat: %d", cursorPosition.x, cursorPosition.y, cond.beat), 300, 200, 20, WHITE);
+        DrawText(TextFormat("Cursor Position: %.0f, %.0f\nBeat: %d", cursorPosition.x, cursorPosition.y, cond.beat), 10, 100, 20, WHITE);
+        for(int i = 0; i < lastBeatStored; i++)
+        {
+            DrawText(TextFormat("%d", beatStored[i]), 10, 150 + i * 20, 20, WHITE);
+        }
+        if(IsKeyPressed(KEY_X))
+        {
+            beatStored[lastBeatStored] = cond.beat;
+            lastBeatStored++;
+        }
 
         EndDrawing();
     }
