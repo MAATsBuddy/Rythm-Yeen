@@ -131,7 +131,7 @@ int main(void)
         }
         else if (scene == SCENE_WORK)
         {
-            UpdateCoffee(&cond, dt, fxQuickPour, fxCoffeeHint);
+            UpdateWork(&cond, dt, fxQuickPour, fxCoffeeHint);
             if (cond.beat > 120)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
@@ -204,7 +204,7 @@ int main(void)
         }
 
         cursorPosition = GetMousePosition();
-        DrawText(TextFormat("Cursor Position: %.0f, %.0f", cursorPosition.x, cursorPosition.y), 10, 10, 20, WHITE);
+        DrawText(TextFormat("Cursor Position: %.0f, %.0f\nBeat: %d", cursorPosition.x, cursorPosition.y, cond.beat), 300, 200, 20, WHITE);
 
         EndDrawing();
     }
