@@ -134,10 +134,15 @@ int main(void)
         else if (scene == SCENE_WORK)
         {
             UpdateWork(&cond, dt, fxQuickPour, fxCoffeeHint);
-            if (cond.beat > 98)
+            if (cond.beat > 96)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
-
+        else if (scene == SCENE_SPY)
+        {
+            UpdateSpy(&cond, dt, fxQuickPour, fxCoffeeHint);
+            if (cond.beat > 120)
+                ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
+        }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ONE))
         {
             ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
@@ -175,7 +180,8 @@ int main(void)
             InitDrawings(drawings, (Vector2){600.0f, 300.0f}, 3, texture[2], 4.0f);
             InitDrawings(drawings, (Vector2){500.0f, 500.0f}, 3, texture[2], 4.0f);
             InitDrawings(drawings, (Vector2){600.0f, 500.0f}, 3, texture[2], 4.0f);
-            InitDrawings(drawings, (Vector2){400.0f, 500.0f}, 3, texture[0], 2.0f);
+            InitDrawings(drawings, (Vector2){600.0f, 500.0f}, 3, texture[0], 2.0f);
+            cond.offset = 0.45f;
         }
 
         BeginDrawing();

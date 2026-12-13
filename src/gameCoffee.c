@@ -25,7 +25,7 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
 
     if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 3) && passUp)
     {
-        InitDrawings(drawings, (Vector2){0.0f, 300.0f}, 3, texture[2], 4.0f);
+        InitDrawings(drawings, (Vector2){-10.0f, 300.0f}, 3, texture[2], 4.0f);
         passUp = 0;
     }
     if (!RhythmTellLit(&cond, pressBeats, pressBeatCount, 3))

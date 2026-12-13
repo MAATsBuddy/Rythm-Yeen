@@ -28,8 +28,15 @@ void DrawWork(const Conductor cond, Music music, Drawing drawings[], Texture2D t
             continue;
         if (drawings[i].texture.id == texture[2].id)
         {
-            if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 1))
+            if (state.hitPulse)
+                drawings[i].frameCounter = 0.2f;
+            if (drawings[i].frameCounter > 0)
+            {
                 drawings[i].currentFrame = 1;
+                drawings[i].frameCounter -= GetFrameTime();
+            }
+            else if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 1))
+                drawings[i].currentFrame = 2;
             else
                 drawings[i].currentFrame = 0;
         }
@@ -40,6 +47,14 @@ void DrawWork(const Conductor cond, Music music, Drawing drawings[], Texture2D t
                 drawings[i].currentFrame = 2;
         }
     }
+
+    if (state.result == RHYTHM_HIT || state.result == RHYTHM_OFFBEAT)
+        judge = TextFormat("%+.0f ms", cond.inputDiff * 1000.0f);
+    else if (state.result == RHYTHM_MISS)
+        judge = "miss";
+
+    if (judge[0] != '\0')
+        DrawText(judge, 300 - MeasureText(judge, 20) / 2, 460, 20, BLACK);
 }
 
 void UpdateWork(Conductor *cond, float dt, Sound fxQuickPour, Sound fxCoffeeHint)
