@@ -1,7 +1,6 @@
 #include "game.h"
 
-static const int pressBeats[] = {
-    12, 20, 24, 30, 34, 42, 46, 54, 58, 62, 66, 70, 72, 74, 76, 78, 80, 85, 90, 94, 98, 102, 109, 110};
+static const int pressBeats[] = {};
 static const int pressBeatCount = (int)(sizeof pressBeats / sizeof pressBeats[0]);
 
 static int PourTime = 0;

@@ -13,7 +13,9 @@ enum
     SCENE_COFFEE_TUTORIAL = 2,
     SCENE_COFFEE = 3,
     SCENE_WORK_TUTORIAL = 4,
-    SCENE_WORK
+    SCENE_WORK = 5,
+    SCENE_SPY_TUTORIAL = 6,
+    SCENE_SPY = 7,
 };
 
 void SwitchMusic(Music music[], int *currentIndex, int index, int bpm, Conductor *cond)
@@ -97,7 +99,8 @@ int main(void)
                      LoadMusicStream("Train2.mp3"),
                      LoadMusicStream("tutorial.mp3"),
                      LoadMusicStream("CoffeMaker.mp3"),
-                     LoadMusicStream("pushup.mp3")};
+                     LoadMusicStream("pushup.mp3"),
+                     LoadMusicStream("copyeen.mp3")};
 
     Sound fxCoffeeHint = LoadSound("CoffeHint.wav");
     Sound fxQuickPour = LoadSound("PourFast.mp3");
@@ -183,6 +186,16 @@ int main(void)
             InitDrawings(drawings, (Vector2){600.0f, 500.0f}, 3, texture[0], 2.0f);
             cond.offset = 0.45f;
         }
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_SIX))
+        {
+            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 2, 150, SCENE_SPY_TUTORIAL);
+        }
+        if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_SEVEN))
+        {
+            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 5, 150, SCENE_SPY);
+            InitDrawings(drawings, (Vector2){200.0f, 100.0f}, 3, texture[2], 4.0f);
+            InitDrawings(drawings, (Vector2){500.0f, 200.0f}, 3, texture[0], 4.0f);
+        }
 
         BeginDrawing();
 
@@ -205,6 +218,12 @@ int main(void)
             break;
         case SCENE_WORK:
             DrawWork(cond, music[currentIndex], drawings, texture);
+            break;
+        case SCENE_SPY_TUTORIAL:
+            DrawSpyTutorial(cond, music[currentIndex], drawings, texture);
+            break;
+        case SCENE_SPY:
+            DrawSpy(cond, music[currentIndex], drawings, texture);
             break;
         default:
             DrawMenu();
