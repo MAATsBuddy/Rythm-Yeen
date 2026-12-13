@@ -19,9 +19,6 @@ void DrawWork(const Conductor cond, Music music, Drawing drawings[], Texture2D t
     bool onTime = RhythmInWindow(&cond, pressBeats, pressBeatCount);
     const char *judge = "";
 
-    if (!RhythmTellLit(&cond, pressBeats, pressBeatCount, 3))
-        passUp = 1;
-
     for (int i = 0; i < MAX_DRAWINGS; i++)
     {
         if (!drawings[i].active)
@@ -57,19 +54,14 @@ void DrawWork(const Conductor cond, Music music, Drawing drawings[], Texture2D t
         DrawText(judge, 300 - MeasureText(judge, 20) / 2, 460, 20, BLACK);
 }
 
-void UpdateWork(Conductor *cond, float dt, Sound fxQuickPour, Sound fxCoffeeHint)
+void UpdateWork(Conductor *cond, float dt, Sound fxQuickPour)
 {
     RhythmUpdate(&state, cond, pressBeats, pressBeatCount, dt);
-    SetSoundVolume(fxCoffeeHint, 3.0f);
     SetSoundVolume(fxQuickPour, 2.0f);
 
     if (IsKeyPressed(KEY_Z))
     {
         PlaySound(fxQuickPour);
         PourTime = 3;
-    }
-    if (RhythmTellLit(cond, pressBeats, pressBeatCount, 3) && passUp)
-    {
-        PlaySound(fxCoffeeHint);
-    }
+    }   
 }

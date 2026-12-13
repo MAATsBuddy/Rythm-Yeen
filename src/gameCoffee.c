@@ -26,10 +26,7 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
     if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 3) && passUp)
     {
         InitDrawings(drawings, (Vector2){-10.0f, 300.0f}, 3, texture[2], 4.0f);
-        passUp = 0;
     }
-    if (!RhythmTellLit(&cond, pressBeats, pressBeatCount, 3))
-        passUp = 1;
 
     for (int i = 0; i < MAX_DRAWINGS; i++)
     {
@@ -51,10 +48,10 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
         if (drawings[i].texture.id == texture[1].id)
         {
             drawings[i].frameCounter += GetFrameTime();
-            if (drawings[i].frameCounter >= 0.008f)
+            if (drawings[i].frameCounter >= 0.005f)
             {
                 drawings[i].currentFrame = (drawings[i].currentFrame + 1) % drawings[i].frames;
-                drawings[i].frameCounter = 0;
+                drawings[i].frameCounter -= 0.005f;
             }
         }
         if (drawings[i].texture.id == texture[0].id)
@@ -75,21 +72,24 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
         PourTime -= 1;
         DrawLineEx((Vector2){650.0f, 200.0f}, (Vector2){650.0f, 305.0f}, 3, BROWN);
     }
+
+    if (state.result == RHYTHM_HIT || state.result == RHYTHM_OFFBEAT)
+        judge = TextFormat("%+.0f ms", cond.inputDiff * 1000.0f);
+    else if (state.result == RHYTHM_MISS)
+        judge = "miss";
+
+    if (judge[0] != '\0')
+        DrawText(judge, 300 - MeasureText(judge, 20) / 2, 460, 20, RAYWHITE);
 }
 
-void UpdateCoffee(Conductor *cond, float dt, Sound fxQuickPour, Sound fxCoffeeHint)
+void UpdateCoffee(Conductor *cond, float dt, Sound fxQuickPour)
 {
     RhythmUpdate(&state, cond, pressBeats, pressBeatCount, dt);
-    SetSoundVolume(fxCoffeeHint, 3.0f);
     SetSoundVolume(fxQuickPour, 2.0f);
 
     if (IsKeyPressed(KEY_Z))
     {
         PlaySound(fxQuickPour);
         PourTime = 3;
-    }
-    if (RhythmTellLit(cond, pressBeats, pressBeatCount, 3) && passUp)
-    {
-        PlaySound(fxCoffeeHint);
     }
 }

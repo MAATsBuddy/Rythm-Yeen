@@ -12,6 +12,7 @@ typedef struct Conductor
     float offset;
     int beat;
     float inputDiff;
+    float hitWindow;
 } Conductor;
 
 // One rhythm game's score for the beat it is currently judging.

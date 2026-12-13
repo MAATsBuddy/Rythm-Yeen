@@ -17,6 +17,7 @@ Conductor InitConductor(int bpm)
     cond.bpm = bpm;
     cond.offset = 0.55f;
     cond.crotchet = 60.0f / (float)bpm;
+    cond.hitWindow = 0.3f;
     return cond;
 }
 
@@ -28,7 +29,7 @@ void UpdateConductor(Conductor *cond, Music music)
 
 static float HitWindow(const Conductor *cond)
 {
-    return cond->crotchet * 0.3f;
+    return cond->crotchet * cond->hitWindow;
 }
 
 static Press NearestPress(const Conductor *cond, const int *beats, int beatCount)
@@ -118,6 +119,15 @@ void RhythmUpdate(RhythmState *state, Conductor *cond, const int *beats, int bea
         state->resultTimer = 0;
         state->result = RHYTHM_IDLE;
     }
+
+//    if(onTime)
+//        DrawCircle(600, 180, 50, GREEN);
+//    if (state->result == RHYTHM_HIT)
+//        DrawCircle(600, 180, 40, BLUE);
+//    if (state->result == RHYTHM_OFFBEAT)
+//        DrawCircle(600, 180, 40, ORANGE);
+//    if (state->result == RHYTHM_MISS)
+//        DrawCircle(600, 180, 40, RED);
 
     passUp = false;
 

@@ -102,7 +102,6 @@ int main(void)
                      LoadMusicStream("pushup.mp3"),
                      LoadMusicStream("copyeen.mp3")};
 
-    Sound fxCoffeeHint = LoadSound("CoffeHint.wav");
     Sound fxQuickPour = LoadSound("PourFast.mp3");
 
     int musicCount = (int)(sizeof music / sizeof music[0]);
@@ -130,19 +129,19 @@ int main(void)
             UpdateTest(&cond, dt);
         else if (scene == SCENE_COFFEE)
         {
-            UpdateCoffee(&cond, dt, fxQuickPour, fxCoffeeHint);
+            UpdateCoffee(&cond, dt, fxQuickPour);
             if (cond.beat > 120)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
         else if (scene == SCENE_WORK)
         {
-            UpdateWork(&cond, dt, fxQuickPour, fxCoffeeHint);
+            UpdateWork(&cond, dt, fxQuickPour);
             if (cond.beat > 96)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
         else if (scene == SCENE_SPY)
         {
-            UpdateSpy(&cond, dt, fxQuickPour, fxCoffeeHint);
+            UpdateSpy(&cond, dt, fxQuickPour);
             if (cond.beat > 120)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
@@ -166,10 +165,9 @@ int main(void)
             ChangeScene(&cond, &scene, drawings, music, &currentIndex, 3, 150, SCENE_COFFEE);
             InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 1, texture[3], 4.0f);
             InitDrawings(drawings, (Vector2){650.0f, 100.0f}, 3, texture[0], 5.0f);
-            InitDrawings(drawings, (Vector2){40.0f, 350.0f}, 3, texture[1], 6.0f);
-            InitDrawings(drawings, (Vector2){240.0f, 350.0f}, 3, texture[1], 6.0f);
-            InitDrawings(drawings, (Vector2){440.0f, 350.0f}, 3, texture[1], 6.0f);
-            InitDrawings(drawings, (Vector2){640.0f, 350.0f}, 3, texture[1], 6.0f);
+            InitDrawings(drawings, (Vector2){224.0f, 350.0f}, 3, texture[1], 7.0f);
+            InitDrawings(drawings, (Vector2){448.0f, 350.0f}, 3, texture[1], 7.0f);
+            InitDrawings(drawings, (Vector2){672.0f, 350.0f}, 3, texture[1], 7.0f);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_FOUR))
         {
@@ -185,6 +183,7 @@ int main(void)
             InitDrawings(drawings, (Vector2){600.0f, 500.0f}, 3, texture[2], 4.0f);
             InitDrawings(drawings, (Vector2){600.0f, 500.0f}, 3, texture[0], 2.0f);
             cond.offset = 0.45f;
+            cond.hitWindow = 0.35f;
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_SIX))
         {
@@ -192,9 +191,11 @@ int main(void)
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_SEVEN))
         {
-            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 5, 150, SCENE_SPY);
-            InitDrawings(drawings, (Vector2){200.0f, 100.0f}, 3, texture[2], 4.0f);
-            InitDrawings(drawings, (Vector2){500.0f, 200.0f}, 3, texture[0], 4.0f);
+            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 5, 180, SCENE_SPY);
+            InitDrawings(drawings, (Vector2){240.0f, 170.0f}, 3, texture[2], 4.0f);
+            InitDrawings(drawings, (Vector2){500.0f, 400.0f}, 3, texture[0], 4.0f);
+            cond.offset = 0.36f;
+            cond.hitWindow = 0.4f;
         }
 
         BeginDrawing();
@@ -249,7 +250,6 @@ int main(void)
         UnloadMusicStream(music[i]);
     for (int i = 0; i < musicCount; i++)
         UnloadTexture(texture[i]);
-    UnloadSound(fxCoffeeHint);
     UnloadSound(fxQuickPour);
     CloseAudioDevice();
     CloseWindow();
