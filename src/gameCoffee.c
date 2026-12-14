@@ -5,6 +5,7 @@ static const int pressBeats[] = {
 static const int pressBeatCount = (int)(sizeof pressBeats / sizeof pressBeats[0]);
 
 static int PourTime = 0;
+static int LeverSide = 1;
 static bool hasHint = false;
 
 static RhythmState state = {
@@ -20,18 +21,31 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
     bool onTime = RhythmInWindow(&cond, pressBeats, pressBeatCount);
     const char *judge = "";
 
-    DrawCircle(600, 80, 10, (cond.beat % 2) == 1 ? ORANGE : BLUE);
-    DrawCircle(700, 80, 10, (cond.beat % 2) == 0 ? ORANGE : BLUE);
-
     if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 3) && passUp)
     {
-        InitDrawings(drawings, (Vector2){-10.0f, 300.0f}, 3, texture[2], 4.0f);
+        InitDrawings(drawings, (Vector2){0.0f, 300.0f}, 3, texture[2], 4.0f);
     }
 
     for (int i = 0; i < MAX_DRAWINGS; i++)
     {
         if (!drawings[i].active)
             continue;
+        if (drawings[i].texture.id == texture[5].id)
+        {
+            drawings[i].currentFrame = (cond.beat % 2) == 1 ? 1 : 0;
+        }
+        if (drawings[i].texture.id == texture[4].id)
+        {
+            if (LeverSide == 1)
+                drawings[i].currentFrame = 0;
+            else
+                drawings[i].currentFrame = 2;
+            if (IsKeyPressed(KEY_Z))
+            {
+                drawings[i].currentFrame = 1;
+                LeverSide = LeverSide * -1;
+            }
+        }
         if (drawings[i].texture.id == texture[2].id)
         {
             drawings[i].position.x += 9;
@@ -44,6 +58,8 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
                 if (state.result == RHYTHM_OFFBEAT && drawings[i].currentFrame == 0)
                     drawings[i].currentFrame = 2;
             }
+            if (PourTime > 0 && drawings[i].position.x > 590 && drawings[i].position.x < 690)
+                drawings[i].position.x -= 9;
         }
         if (drawings[i].texture.id == texture[1].id)
         {
@@ -79,7 +95,25 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
         judge = "miss";
 
     if (judge[0] != '\0')
-        DrawText(judge, 300 - MeasureText(judge, 20) / 2, 460, 20, RAYWHITE);
+    {
+        if(judge == "miss" || state.result == RHYTHM_OFFBEAT)
+        {
+            DrawText("errou", 500 - MeasureText(judge, 20) / 2, 200, 30, RED);
+        }
+        else
+        {
+            if (cond.inputDiff * 1000.0f > 50 || cond.inputDiff * 1000.0f < -50)
+            {            
+                if (judge[0] == '+')
+                    DrawText("Bom (tarde)", 500 - MeasureText(judge, 20) / 2, 200, 30, GREEN);
+                else
+                    DrawText("Bom (cedo)", 500 - MeasureText(judge, 20) / 2, 200, 30, GREEN);
+            }
+            else
+                DrawText("Perfeito", 500 - MeasureText(judge, 20) / 2, 200, 30, YELLOW);
+        }
+    }
+    DrawText("Você (Z)", 440 - MeasureText("Z", 20) / 2, 460, 20, RAYWHITE);
 }
 
 void UpdateCoffee(Conductor *cond, float dt, Sound fxQuickPour)

@@ -94,6 +94,17 @@ int main(void)
     texture[1] = LoadTexture("conveyor.png");
     texture[2] = LoadTexture("coffee.png");
     texture[3] = LoadTexture("bg_tutorial.png");
+    texture[4] = LoadTexture("yeenLever.png");
+    texture[5] = LoadTexture("beat.png");
+    texture[6] = LoadTexture("GeneralYeen.png");
+    texture[7] = LoadTexture("WorkoutYeens.png");
+    texture[8] = LoadTexture("bg_treino.png");
+    texture[9] = LoadTexture("General lat.png");
+    texture[10] = LoadTexture("Dogies.png");
+    texture[11] = LoadTexture("yennSpy.png");
+    texture[12] = LoadTexture("bg_spy.png");
+    texture[13] = LoadTexture("WulfBig.png");
+    texture[14] = LoadTexture("WorkoutYeenYou.png");
 
     Music music[] = {LoadMusicStream("Train.mp3"),
                      LoadMusicStream("Train2.mp3"),
@@ -168,6 +179,11 @@ int main(void)
             InitDrawings(drawings, (Vector2){224.0f, 350.0f}, 3, texture[1], 7.0f);
             InitDrawings(drawings, (Vector2){448.0f, 350.0f}, 3, texture[1], 7.0f);
             InitDrawings(drawings, (Vector2){672.0f, 350.0f}, 3, texture[1], 7.0f);
+            InitDrawings(drawings, (Vector2){480.0f, 538.0f}, 3, texture[4], 2.0f);
+            for(int i = 0; i < 4; i++)
+            {
+                InitDrawings(drawings, (Vector2){24.0f + i * 224.0f, 360.0f}, 2, texture[5], 1.5f);
+            }
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_FOUR))
         {
@@ -176,12 +192,14 @@ int main(void)
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_FIVE))
         {
             ChangeScene(&cond, &scene, drawings, music, &currentIndex, 4, 150, SCENE_WORK);
-            InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 3, texture[2], 4.0f);
-            InitDrawings(drawings, (Vector2){500.0f, 300.0f}, 3, texture[2], 4.0f);
-            InitDrawings(drawings, (Vector2){600.0f, 300.0f}, 3, texture[2], 4.0f);
-            InitDrawings(drawings, (Vector2){500.0f, 500.0f}, 3, texture[2], 4.0f);
-            InitDrawings(drawings, (Vector2){600.0f, 500.0f}, 3, texture[2], 4.0f);
-            InitDrawings(drawings, (Vector2){600.0f, 500.0f}, 3, texture[0], 2.0f);
+            InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 1, texture[8], 2.0f);
+            InitDrawings(drawings, (Vector2){100.0f, 410.0f}, 3, texture[6], 2.0f);
+            InitDrawings(drawings, (Vector2){350.0f, 380.0f}, 4, texture[14], 2.0f);
+            InitDrawings(drawings, (Vector2){350.0f, 520.0f}, 4, texture[7], 2.0f);
+            InitDrawings(drawings, (Vector2){600.0f, 380.0f}, 4, texture[7], 2.0f);
+            InitDrawings(drawings, (Vector2){600.0f, 520.0f}, 4, texture[7], 2.0f);
+            InitDrawings(drawings, (Vector2){850.0f, 380.0f}, 4, texture[7], 2.0f);
+            InitDrawings(drawings, (Vector2){850.0f, 520.0f}, 4, texture[7], 2.0f);
             cond.offset = 0.45f;
             cond.hitWindow = 0.35f;
         }
@@ -212,7 +230,6 @@ int main(void)
             break;
         case SCENE_COFFEE:
             DrawCoffee(cond, music[currentIndex], drawings, texture);
-            DrawText("Z", 580 - MeasureText("Z", 20) / 2, 130, 20, RAYWHITE);
             break;
         case SCENE_WORK_TUTORIAL:
             DrawWorkTutorial(cond, music[currentIndex], drawings, texture);
