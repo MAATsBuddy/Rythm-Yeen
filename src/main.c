@@ -101,7 +101,7 @@ int main(void)
     texture[8] = LoadTexture("bg_treino.png");
     texture[9] = LoadTexture("General lat.png");
     texture[10] = LoadTexture("Dogies.png");
-    texture[11] = LoadTexture("yennSpy.png");
+    texture[11] = LoadTexture("yeenSpy.png");
     texture[12] = LoadTexture("bg_spy.png");
     texture[13] = LoadTexture("WulfBig.png");
     texture[14] = LoadTexture("WorkoutYeenYou.png");
@@ -114,6 +114,11 @@ int main(void)
                      LoadMusicStream("copyeen.mp3")};
 
     Sound fxQuickPour = LoadSound("PourFast.mp3");
+    Sound fxHip1 = LoadSound("HyenaLaugh1.wav");
+    Sound fxHip2 = LoadSound("HyenaLaugh2.wav");
+    Sound fxHip3 = LoadSound("HyenaLaugh3.wav");
+    Sound fxBark1 = LoadSound("bark1.wav");
+    Sound fxBark2 = LoadSound("bark2.wav");
 
     int musicCount = (int)(sizeof music / sizeof music[0]);
     int currentIndex = 0;
@@ -146,14 +151,13 @@ int main(void)
         }
         else if (scene == SCENE_WORK)
         {
-            UpdateWork(&cond, dt, fxQuickPour);
             if (cond.beat > 96)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
         else if (scene == SCENE_SPY)
         {
-            UpdateSpy(&cond, dt, fxQuickPour);
-            if (cond.beat > 120)
+            UpdateSpy(&cond, dt, fxHip1, fxHip2, fxHip3, fxBark1, fxBark2);
+            if (cond.beat > 112)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ONE))
@@ -193,13 +197,13 @@ int main(void)
         {
             ChangeScene(&cond, &scene, drawings, music, &currentIndex, 4, 150, SCENE_WORK);
             InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 1, texture[8], 2.0f);
-            InitDrawings(drawings, (Vector2){100.0f, 410.0f}, 3, texture[6], 2.0f);
+            InitDrawings(drawings, (Vector2){100.0f, 410.0f}, 4, texture[6], 2.0f);
             InitDrawings(drawings, (Vector2){350.0f, 380.0f}, 4, texture[14], 2.0f);
             InitDrawings(drawings, (Vector2){350.0f, 520.0f}, 4, texture[7], 2.0f);
             InitDrawings(drawings, (Vector2){600.0f, 380.0f}, 4, texture[7], 2.0f);
             InitDrawings(drawings, (Vector2){600.0f, 520.0f}, 4, texture[7], 2.0f);
-            InitDrawings(drawings, (Vector2){850.0f, 380.0f}, 4, texture[7], 2.0f);
-            InitDrawings(drawings, (Vector2){850.0f, 520.0f}, 4, texture[7], 2.0f);
+            InitDrawings(drawings, (Vector2){820.0f, 380.0f}, 4, texture[7], 2.0f);
+            InitDrawings(drawings, (Vector2){820.0f, 520.0f}, 4, texture[7], 2.0f);
             cond.offset = 0.45f;
             cond.hitWindow = 0.35f;
         }
@@ -210,10 +214,19 @@ int main(void)
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_SEVEN))
         {
             ChangeScene(&cond, &scene, drawings, music, &currentIndex, 5, 180, SCENE_SPY);
-            InitDrawings(drawings, (Vector2){240.0f, 170.0f}, 3, texture[2], 4.0f);
-            InitDrawings(drawings, (Vector2){500.0f, 400.0f}, 3, texture[0], 4.0f);
+            InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 1, texture[12], 2.0f);
+            InitDrawings(drawings, (Vector2){370.0f, 200.0f}, 3, texture[9], 4.0f);
+            InitDrawings(drawings, (Vector2){210.0f, 420.0f}, 1, texture[10], 4.0f);
+            InitDrawings(drawings, (Vector2){650.0f, 451.0f}, 2, texture[11], 3.5f);
             cond.offset = 0.36f;
             cond.hitWindow = 0.4f;
+        }
+
+
+        if(IsKeyPressed(KEY_X))
+        {
+            SetSoundVolume(fxHip1, 2.0f);
+            PlaySound(fxHip1);
         }
 
         BeginDrawing();
@@ -248,18 +261,6 @@ int main(void)
             break;
         }
 
-        cursorPosition = GetMousePosition();
-        DrawText(TextFormat("Cursor Position: %.0f, %.0f\nBeat: %d", cursorPosition.x, cursorPosition.y, cond.beat), 10, 100, 20, WHITE);
-        for(int i = 0; i < lastBeatStored; i++)
-        {
-            DrawText(TextFormat("%d", beatStored[i]), 10, 150 + i * 20, 20, WHITE);
-        }
-        if(IsKeyPressed(KEY_X))
-        {
-            beatStored[lastBeatStored] = cond.beat;
-            lastBeatStored++;
-        }
-
         EndDrawing();
     }
 
@@ -268,6 +269,11 @@ int main(void)
     for (int i = 0; i < musicCount; i++)
         UnloadTexture(texture[i]);
     UnloadSound(fxQuickPour);
+    UnloadSound(fxHip1);
+    UnloadSound(fxHip2);
+    UnloadSound(fxHip3);
+    UnloadSound(fxBark1);
+    UnloadSound(fxBark2);
     CloseAudioDevice();
     CloseWindow();
     return 0;

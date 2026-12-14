@@ -9,8 +9,7 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
 void DrawWork(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[]);
 void DrawSpy(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[]);
 void UpdateCoffee(Conductor *cond, float dt, Sound fxQuickPour);
-void UpdateWork(Conductor *cond, float dt, Sound fxQuickPour);
-void UpdateSpy(Conductor *cond, float dt, Sound fxQuickPour);
+void UpdateSpy(Conductor *cond, float dt, Sound fxHip1, Sound fxHip2, Sound fxHip3, Sound fxBark1, Sound fxBark2);
 
 
 #endif

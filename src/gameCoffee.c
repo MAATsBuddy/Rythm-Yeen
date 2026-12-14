@@ -98,19 +98,19 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
     {
         if(judge == "miss" || state.result == RHYTHM_OFFBEAT)
         {
-            DrawText("errou", 500 - MeasureText(judge, 20) / 2, 200, 30, RED);
+            DrawText("errou", 500 - MeasureText("errou", 20) / 2, 200, 30, RED);
         }
         else
         {
             if (cond.inputDiff * 1000.0f > 50 || cond.inputDiff * 1000.0f < -50)
             {            
                 if (judge[0] == '+')
-                    DrawText("Bom (tarde)", 500 - MeasureText(judge, 20) / 2, 200, 30, GREEN);
+                    DrawText("Bom (tarde)", 500 - MeasureText("Bom (tarde)", 20) / 2, 200, 30, GREEN);
                 else
-                    DrawText("Bom (cedo)", 500 - MeasureText(judge, 20) / 2, 200, 30, GREEN);
+                    DrawText("Bom (cedo)", 500 - MeasureText("Bom (cedo)", 20) / 2, 200, 30, GREEN);
             }
             else
-                DrawText("Perfeito", 500 - MeasureText(judge, 20) / 2, 200, 30, YELLOW);
+                DrawText("Perfeito", 500 - MeasureText("Perfeito", 20) / 2, 200, 30, YELLOW);
         }
     }
     DrawText("Você (Z)", 440 - MeasureText("Z", 20) / 2, 460, 20, RAYWHITE);
