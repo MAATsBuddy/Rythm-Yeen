@@ -26,7 +26,7 @@ void DrawSpy(const Conductor cond, Music music, Drawing drawings[], Texture2D te
             continue;
         if (drawings[i].texture.id == texture[10].id)
         {
-            if (passUp)
+            if (cond.passUp)
             {
                 drawings[i].frameCounter = 0.33;
             }
@@ -37,7 +37,7 @@ void DrawSpy(const Conductor cond, Music music, Drawing drawings[], Texture2D te
         if (drawings[i].texture.id == texture[9].id)
         {
             drawings[i].currentFrame = 0;
-            if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 8) && passUp)
+            if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 8) && cond.passUp)
             {
                 drawings[i].frameCounter = 0.2f;
                 Barks[cond.beat % 8] = true;
@@ -123,7 +123,7 @@ void UpdateSpy(Conductor *cond, float dt, Sound fxHip1, Sound fxHip2, Sound fxHi
     SetSoundVolume(fxBark2, 0.6f);
     int rand = 0;
 
-    if(RhythmTellLit(cond, pressBeats, pressBeatCount, 8) && passUp)
+    if(RhythmTellLit(cond, pressBeats, pressBeatCount, 8) && cond->passUp)
     {
         rand = GetRandomValue(1, 2);
         if (rand == 1)

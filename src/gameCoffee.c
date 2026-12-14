@@ -21,7 +21,7 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
     bool onTime = RhythmInWindow(&cond, pressBeats, pressBeatCount);
     const char *judge = "";
 
-    if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 3) && passUp)
+    if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 3) && cond.passUp)
     {
         InitDrawings(drawings, (Vector2){0.0f, 300.0f}, 3, texture[2], 4.0f);
     }

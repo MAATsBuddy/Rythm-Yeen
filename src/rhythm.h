@@ -13,6 +13,7 @@ typedef struct Conductor
     int beat;
     float inputDiff;
     float hitWindow;
+    bool passUp;
 } Conductor;
 
 // One rhythm game's score for the beat it is currently judging.
@@ -32,8 +33,6 @@ enum
     RHYTHM_OFFBEAT = 2,
     RHYTHM_MISS = 3
 };
-
-extern bool passUp;
 
 Conductor InitConductor(int bpm);
 void UpdateConductor(Conductor *cond, Music music);

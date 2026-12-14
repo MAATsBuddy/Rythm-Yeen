@@ -129,10 +129,10 @@ void RhythmUpdate(RhythmState *state, Conductor *cond, const int *beats, int bea
 //    if (state->result == RHYTHM_MISS)
 //        DrawCircle(600, 180, 40, RED);
 
-    passUp = false;
+    cond->passUp = false;
 
     if (cond->beat != lastBeat)
-        passUp = true;
+        cond->passUp = true;
 
     lastBeat = cond->beat;
 }

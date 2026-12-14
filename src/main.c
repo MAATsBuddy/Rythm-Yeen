@@ -111,7 +111,9 @@ int main(void)
                      LoadMusicStream("tutorial.mp3"),
                      LoadMusicStream("CoffeMaker.mp3"),
                      LoadMusicStream("pushup.mp3"),
-                     LoadMusicStream("copyeen.mp3")};
+                     LoadMusicStream("copyeen.mp3"),
+                     LoadMusicStream("Tutorial2.mp3"),
+                     LoadMusicStream("Tutorial3.mp3")};
 
     Sound fxQuickPour = LoadSound("PourFast.mp3");
     Sound fxHip1 = LoadSound("HyenaLaugh1.wav");
@@ -149,8 +151,11 @@ int main(void)
             if (cond.beat > 120)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
+        else if (scene == SCENE_COFFEE_TUTORIAL || scene == SCENE_WORK_TUTORIAL || scene == SCENE_SPY_TUTORIAL)
+            UpdateTutorial(&cond, dt);
         else if (scene == SCENE_WORK)
         {
+            UpdateWork(&cond, dt);
             if (cond.beat > 96)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
@@ -174,6 +179,7 @@ int main(void)
             InitDrawings(drawings, (Vector2){650.0f, 340.0f}, 3, texture[0], 5.0f);
             InitDrawings(drawings, (Vector2){400.0f, 550.0f}, 3, texture[1], 6.0f);
             InitDrawings(drawings, (Vector2){620.0f, 550.0f}, 3, texture[1], 6.0f);
+            InitDrawings(drawings, (Vector2){180.0f, 430.0f}, 1, texture[13], 6.0f);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_THREE))
         {
@@ -191,7 +197,10 @@ int main(void)
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_FOUR))
         {
-            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 2, 100, SCENE_WORK_TUTORIAL);
+            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 6, 150, SCENE_WORK_TUTORIAL);
+            InitDrawings(drawings, (Vector2){420.0f, 400.0f}, 4, texture[6], 2.0f);
+            InitDrawings(drawings, (Vector2){650.0f, 380.0f}, 4, texture[14], 2.0f);
+            InitDrawings(drawings, (Vector2){180.0f, 430.0f}, 1, texture[13], 6.0f);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_FIVE))
         {
@@ -209,7 +218,10 @@ int main(void)
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_SIX))
         {
-            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 2, 150, SCENE_SPY_TUTORIAL);
+            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 7, 150, SCENE_SPY_TUTORIAL);
+            InitDrawings(drawings, (Vector2){520.0f, 420.0f}, 3, texture[9], 3.0f);
+            InitDrawings(drawings, (Vector2){650.0f, 500.0f}, 2, texture[11], 2.5f);
+            InitDrawings(drawings, (Vector2){180.0f, 430.0f}, 1, texture[13], 6.0f);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_SEVEN))
         {

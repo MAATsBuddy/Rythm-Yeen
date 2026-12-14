@@ -26,7 +26,7 @@ void DrawWork(const Conductor cond, Music music, Drawing drawings[], Texture2D t
         if (drawings[i].texture.id == texture[7].id)
         {
             drawings[i].currentFrame = 0;
-            if (passUp && RhythmTellLit(&cond, pressBeats, pressBeatCount, 0))
+            if (cond.passUp && RhythmTellLit(&cond, pressBeats, pressBeatCount, 0))
                 drawings[i].frameCounter = 0.4f;
             if (drawings[i].frameCounter > 0.0f)
             {
@@ -41,9 +41,9 @@ void DrawWork(const Conductor cond, Music music, Drawing drawings[], Texture2D t
         if (drawings[i].texture.id == texture[6].id)
         {
             drawings[i].currentFrame = 0;
-            if (passUp && RhythmTellLit(&cond, pressBeats, pressBeatCount, 1) && !RhythmTellLit(&cond, pressBeats, pressBeatCount, 2) && !RhythmTellLit(&cond, pressBeats, pressBeatCount, 0))
+            if (cond.passUp && RhythmTellLit(&cond, pressBeats, pressBeatCount, 1) && !RhythmTellLit(&cond, pressBeats, pressBeatCount, 2) && !RhythmTellLit(&cond, pressBeats, pressBeatCount, 0))
                 drawings[i].frameCounter = 0.33f;
-            if (passUp && RhythmTellLit(&cond, pressBeats, pressBeatCount, 2) && RhythmTellLit(&cond, pressBeats, pressBeatCount, 3) && RhythmTellLit(&cond, pressBeats, pressBeatCount, 4))
+            if (cond.passUp && RhythmTellLit(&cond, pressBeats, pressBeatCount, 2) && RhythmTellLit(&cond, pressBeats, pressBeatCount, 3) && RhythmTellLit(&cond, pressBeats, pressBeatCount, 4))
             {
                     drawings[i].frameCounter = 0.46f;
                     Triple = true;
@@ -125,4 +125,9 @@ void DrawWork(const Conductor cond, Music music, Drawing drawings[], Texture2D t
         DrawText("1.. 2.. 3..", 250, 210, 80, RED);
     if(cond.beat == 87)
         DrawText("PARA!", 350, 210, 80, RED);
+}
+
+void UpdateWork(Conductor *cond, float dt)
+{
+    RhythmUpdate(&state, cond, pressBeats, pressBeatCount, dt);
 }
