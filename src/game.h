@@ -5,7 +5,7 @@
 #include "rhythm.h"
 #include "main.h"
 
-void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[]);
+void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[], Score score);
 void DrawWork(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[]);
 void DrawSpy(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[]);
 void UpdateCoffee(Conductor *cond, float dt, Sound fxQuickPour);

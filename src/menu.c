@@ -134,14 +134,6 @@ void DrawCoffeeTutorial(const Conductor cond, Music music, Drawing drawings[], T
     }
 
     DrawText("Z", 570 - MeasureText("Z", 20) / 2, 440, 20, letter);
-
-    if (state.result == RHYTHM_HIT || state.result == RHYTHM_OFFBEAT)
-        judge = TextFormat("%+.0f ms", cond.inputDiff * 1000.0f);
-    else if (state.result == RHYTHM_MISS)
-        judge = "miss";
-
-    if (judge[0] != '\0')
-        DrawText(judge, 500 - MeasureText(judge, 20) / 2, 410, 20, BLACK);
 }
 
 void DrawWorkTutorial(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[])

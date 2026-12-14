@@ -14,7 +14,7 @@ static RhythmState state = {
     .waitingBeat = -1,
     .judgedBeat = -1};
 
-void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[])
+void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[], Score score)
 {
     ClearBackground(GRAY);
 
@@ -108,6 +108,8 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
                     DrawText("Bom (tarde)", 500 - MeasureText("Bom (tarde)", 20) / 2, 200, 30, GREEN);
                 else
                     DrawText("Bom (cedo)", 500 - MeasureText("Bom (cedo)", 20) / 2, 200, 30, GREEN);
+                if(state.hitPulse)
+                    score.
             }
             else
                 DrawText("Perfeito", 500 - MeasureText("Perfeito", 20) / 2, 200, 30, YELLOW);

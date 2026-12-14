@@ -116,11 +116,11 @@ void DrawSpy(const Conductor cond, Music music, Drawing drawings[], Texture2D te
 void UpdateSpy(Conductor *cond, float dt, Sound fxHip1, Sound fxHip2, Sound fxHip3, Sound fxBark1, Sound fxBark2)
 {
     RhythmUpdate(&state, cond, pressBeats, pressBeatCount, dt);
-    SetSoundVolume(fxHip1, 0.8f);
-    SetSoundVolume(fxHip2, 0.8f);
-    SetSoundVolume(fxHip3, 0.8f);
-    SetSoundVolume(fxBark1, 0.6f);
-    SetSoundVolume(fxBark2, 0.6f);
+    SetSoundVolume(fxHip1, 0.6f);
+    SetSoundVolume(fxHip2, 0.6f);
+    SetSoundVolume(fxHip3, 0.6f);
+    SetSoundVolume(fxBark1, 0.4f);
+    SetSoundVolume(fxBark2, 0.4f);
     int rand = 0;
 
     if(RhythmTellLit(cond, pressBeats, pressBeatCount, 8) && cond->passUp)

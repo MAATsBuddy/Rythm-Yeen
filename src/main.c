@@ -182,6 +182,11 @@ int main(void)
                      LoadMusicStream("Tutorial2.mp3"),
                      LoadMusicStream("Tutorial3.mp3")};
 
+    SetMusicVolume(music[2], 1.2f);
+    SetMusicVolume(music[3], 2.5f);
+    SetMusicVolume(music[4], 1.2f);
+    SetMusicVolume(music[6], 1.2f);
+
     Sound fxQuickPour = LoadSound("PourFast.mp3");
     Sound fxHip1 = LoadSound("HyenaLaugh1.wav");
     Sound fxHip2 = LoadSound("HyenaLaugh2.wav");
@@ -192,6 +197,7 @@ int main(void)
     int musicCount = (int)(sizeof music / sizeof music[0]);
     int currentIndex = 0;
     Conductor cond = InitConductor(150);
+    Score score = {0}
     SetTargetFPS(60);
     PlayMusicStream(music[currentIndex]);
 
@@ -296,7 +302,7 @@ int main(void)
             DrawCoffeeTutorial(cond, music[currentIndex], drawings, texture);
             break;
         case SCENE_COFFEE:
-            DrawCoffee(cond, music[currentIndex], drawings, texture);
+            DrawCoffee(cond, music[currentIndex], drawings, texture, score);
             break;
         case SCENE_WORK_TUTORIAL:
             DrawWorkTutorial(cond, music[currentIndex], drawings, texture);

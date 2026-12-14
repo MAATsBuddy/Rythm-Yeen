@@ -22,7 +22,7 @@ typedef struct Score
 {
     int currentScore;
     int CoffeeHighScore;
-    int PunchHighScore;
+    int WorkHighScore;
     int IntelHighScore;
 } Score;
 
