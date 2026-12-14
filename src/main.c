@@ -76,6 +76,73 @@ void ChangeScene(Conductor *cond, int *scene, Drawing drawings[], Music music[],
     ClearDrawings(drawings);
 }
 
+static void StartCoffeeTutorial(Conductor *cond, int *scene, Drawing drawings[], Music music[], int *currentIndex, Texture2D texture[])
+{
+    ChangeScene(cond, scene, drawings, music, currentIndex, 2, 100, SCENE_COFFEE_TUTORIAL);
+    ResetTutorial();
+    InitDrawings(drawings, (Vector2){650.0f, 340.0f}, 3, texture[0], 5.0f);
+    InitDrawings(drawings, (Vector2){400.0f, 550.0f}, 3, texture[1], 6.0f);
+    InitDrawings(drawings, (Vector2){620.0f, 550.0f}, 3, texture[1], 6.0f);
+    InitDrawings(drawings, (Vector2){180.0f, 430.0f}, 1, texture[13], 6.0f);
+}
+
+static void StartCoffee(Conductor *cond, int *scene, Drawing drawings[], Music music[], int *currentIndex, Texture2D texture[])
+{
+    ChangeScene(cond, scene, drawings, music, currentIndex, 3, 150, SCENE_COFFEE);
+    InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 1, texture[3], 4.0f);
+    InitDrawings(drawings, (Vector2){650.0f, 100.0f}, 3, texture[0], 5.0f);
+    InitDrawings(drawings, (Vector2){224.0f, 350.0f}, 3, texture[1], 7.0f);
+    InitDrawings(drawings, (Vector2){448.0f, 350.0f}, 3, texture[1], 7.0f);
+    InitDrawings(drawings, (Vector2){672.0f, 350.0f}, 3, texture[1], 7.0f);
+    InitDrawings(drawings, (Vector2){480.0f, 538.0f}, 3, texture[4], 2.0f);
+    for (int i = 0; i < 4; i++)
+        InitDrawings(drawings, (Vector2){24.0f + i * 224.0f, 360.0f}, 2, texture[5], 1.5f);
+}
+
+static void StartWorkTutorial(Conductor *cond, int *scene, Drawing drawings[], Music music[], int *currentIndex, Texture2D texture[])
+{
+    ChangeScene(cond, scene, drawings, music, currentIndex, 6, 150, SCENE_WORK_TUTORIAL);
+    ResetTutorial();
+    InitDrawings(drawings, (Vector2){420.0f, 400.0f}, 4, texture[6], 2.0f);
+    InitDrawings(drawings, (Vector2){650.0f, 380.0f}, 4, texture[14], 2.0f);
+    InitDrawings(drawings, (Vector2){180.0f, 430.0f}, 1, texture[13], 6.0f);
+}
+
+static void StartWork(Conductor *cond, int *scene, Drawing drawings[], Music music[], int *currentIndex, Texture2D texture[])
+{
+    ChangeScene(cond, scene, drawings, music, currentIndex, 4, 150, SCENE_WORK);
+    InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 1, texture[8], 2.0f);
+    InitDrawings(drawings, (Vector2){100.0f, 410.0f}, 4, texture[6], 2.0f);
+    InitDrawings(drawings, (Vector2){350.0f, 380.0f}, 4, texture[14], 2.0f);
+    InitDrawings(drawings, (Vector2){350.0f, 520.0f}, 4, texture[7], 2.0f);
+    InitDrawings(drawings, (Vector2){600.0f, 380.0f}, 4, texture[7], 2.0f);
+    InitDrawings(drawings, (Vector2){600.0f, 520.0f}, 4, texture[7], 2.0f);
+    InitDrawings(drawings, (Vector2){820.0f, 380.0f}, 4, texture[7], 2.0f);
+    InitDrawings(drawings, (Vector2){820.0f, 520.0f}, 4, texture[7], 2.0f);
+    cond->offset = 0.45f;
+    cond->hitWindow = 0.35f;
+}
+
+static void StartSpyTutorial(Conductor *cond, int *scene, Drawing drawings[], Music music[], int *currentIndex, Texture2D texture[])
+{
+    ChangeScene(cond, scene, drawings, music, currentIndex, 7, 150, SCENE_SPY_TUTORIAL);
+    ResetTutorial();
+    InitDrawings(drawings, (Vector2){520.0f, 420.0f}, 3, texture[9], 3.0f);
+    InitDrawings(drawings, (Vector2){650.0f, 500.0f}, 2, texture[11], 2.5f);
+    InitDrawings(drawings, (Vector2){180.0f, 430.0f}, 1, texture[13], 6.0f);
+}
+
+static void StartSpy(Conductor *cond, int *scene, Drawing drawings[], Music music[], int *currentIndex, Texture2D texture[])
+{
+    ChangeScene(cond, scene, drawings, music, currentIndex, 5, 180, SCENE_SPY);
+    InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 1, texture[12], 2.0f);
+    InitDrawings(drawings, (Vector2){370.0f, 200.0f}, 3, texture[9], 4.0f);
+    InitDrawings(drawings, (Vector2){210.0f, 420.0f}, 1, texture[10], 4.0f);
+    InitDrawings(drawings, (Vector2){650.0f, 451.0f}, 2, texture[11], 3.5f);
+    cond->offset = 0.36f;
+    cond->hitWindow = 0.4f;
+}
+
 int main(void)
 {
     Vector2 cursorPosition;
@@ -137,8 +204,18 @@ int main(void)
 
         float dt = GetFrameTime();
 
-        if (scene == SCENE_MENU && UpdateMenu() == MENU_QUIT)
-            break;
+        if (scene == SCENE_MENU)
+        {
+            MenuAction action = UpdateMenu();
+            if (action == MENU_QUIT)
+                break;
+            if (action == MENU_COFFEE)
+                StartCoffeeTutorial(&cond, &scene, drawings, music, &currentIndex, texture);
+            else if (action == MENU_WORK)
+                StartWorkTutorial(&cond, &scene, drawings, music, &currentIndex, texture);
+            else if (action == MENU_SPY)
+                StartSpyTutorial(&cond, &scene, drawings, music, &currentIndex, texture);
+        }
 
         UpdateMusicStream(music[currentIndex]);
         UpdateConductor(&cond, music[currentIndex]);
@@ -151,8 +228,21 @@ int main(void)
             if (cond.beat > 120)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
-        else if (scene == SCENE_COFFEE_TUTORIAL || scene == SCENE_WORK_TUTORIAL || scene == SCENE_SPY_TUTORIAL)
-            UpdateTutorial(&cond, dt);
+        else if (scene == SCENE_COFFEE_TUTORIAL)
+        {
+            if (UpdateTutorial(&cond, dt, TUTORIAL_COFFEE))
+                StartCoffee(&cond, &scene, drawings, music, &currentIndex, texture);
+        }
+        else if (scene == SCENE_WORK_TUTORIAL)
+        {
+            if (UpdateTutorial(&cond, dt, TUTORIAL_WORK))
+                StartWork(&cond, &scene, drawings, music, &currentIndex, texture);
+        }
+        else if (scene == SCENE_SPY_TUTORIAL)
+        {
+            if (UpdateTutorial(&cond, dt, TUTORIAL_SPY))
+                StartSpy(&cond, &scene, drawings, music, &currentIndex, texture);
+        }
         else if (scene == SCENE_WORK)
         {
             UpdateWork(&cond, dt);
@@ -174,65 +264,17 @@ int main(void)
             ChangeScene(&cond, &scene, drawings, music, &currentIndex, 1, 120, SCENE_RHYTHM);
         }
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_TWO))
-        {
-            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 2, 100, SCENE_COFFEE_TUTORIAL);
-            InitDrawings(drawings, (Vector2){650.0f, 340.0f}, 3, texture[0], 5.0f);
-            InitDrawings(drawings, (Vector2){400.0f, 550.0f}, 3, texture[1], 6.0f);
-            InitDrawings(drawings, (Vector2){620.0f, 550.0f}, 3, texture[1], 6.0f);
-            InitDrawings(drawings, (Vector2){180.0f, 430.0f}, 1, texture[13], 6.0f);
-        }
+            StartCoffeeTutorial(&cond, &scene, drawings, music, &currentIndex, texture);
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_THREE))
-        {
-            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 3, 150, SCENE_COFFEE);
-            InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 1, texture[3], 4.0f);
-            InitDrawings(drawings, (Vector2){650.0f, 100.0f}, 3, texture[0], 5.0f);
-            InitDrawings(drawings, (Vector2){224.0f, 350.0f}, 3, texture[1], 7.0f);
-            InitDrawings(drawings, (Vector2){448.0f, 350.0f}, 3, texture[1], 7.0f);
-            InitDrawings(drawings, (Vector2){672.0f, 350.0f}, 3, texture[1], 7.0f);
-            InitDrawings(drawings, (Vector2){480.0f, 538.0f}, 3, texture[4], 2.0f);
-            for(int i = 0; i < 4; i++)
-            {
-                InitDrawings(drawings, (Vector2){24.0f + i * 224.0f, 360.0f}, 2, texture[5], 1.5f);
-            }
-        }
+            StartCoffee(&cond, &scene, drawings, music, &currentIndex, texture);
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_FOUR))
-        {
-            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 6, 150, SCENE_WORK_TUTORIAL);
-            InitDrawings(drawings, (Vector2){420.0f, 400.0f}, 4, texture[6], 2.0f);
-            InitDrawings(drawings, (Vector2){650.0f, 380.0f}, 4, texture[14], 2.0f);
-            InitDrawings(drawings, (Vector2){180.0f, 430.0f}, 1, texture[13], 6.0f);
-        }
+            StartWorkTutorial(&cond, &scene, drawings, music, &currentIndex, texture);
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_FIVE))
-        {
-            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 4, 150, SCENE_WORK);
-            InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 1, texture[8], 2.0f);
-            InitDrawings(drawings, (Vector2){100.0f, 410.0f}, 4, texture[6], 2.0f);
-            InitDrawings(drawings, (Vector2){350.0f, 380.0f}, 4, texture[14], 2.0f);
-            InitDrawings(drawings, (Vector2){350.0f, 520.0f}, 4, texture[7], 2.0f);
-            InitDrawings(drawings, (Vector2){600.0f, 380.0f}, 4, texture[7], 2.0f);
-            InitDrawings(drawings, (Vector2){600.0f, 520.0f}, 4, texture[7], 2.0f);
-            InitDrawings(drawings, (Vector2){820.0f, 380.0f}, 4, texture[7], 2.0f);
-            InitDrawings(drawings, (Vector2){820.0f, 520.0f}, 4, texture[7], 2.0f);
-            cond.offset = 0.45f;
-            cond.hitWindow = 0.35f;
-        }
+            StartWork(&cond, &scene, drawings, music, &currentIndex, texture);
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_SIX))
-        {
-            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 7, 150, SCENE_SPY_TUTORIAL);
-            InitDrawings(drawings, (Vector2){520.0f, 420.0f}, 3, texture[9], 3.0f);
-            InitDrawings(drawings, (Vector2){650.0f, 500.0f}, 2, texture[11], 2.5f);
-            InitDrawings(drawings, (Vector2){180.0f, 430.0f}, 1, texture[13], 6.0f);
-        }
+            StartSpyTutorial(&cond, &scene, drawings, music, &currentIndex, texture);
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_SEVEN))
-        {
-            ChangeScene(&cond, &scene, drawings, music, &currentIndex, 5, 180, SCENE_SPY);
-            InitDrawings(drawings, (Vector2){400.0f, 300.0f}, 1, texture[12], 2.0f);
-            InitDrawings(drawings, (Vector2){370.0f, 200.0f}, 3, texture[9], 4.0f);
-            InitDrawings(drawings, (Vector2){210.0f, 420.0f}, 1, texture[10], 4.0f);
-            InitDrawings(drawings, (Vector2){650.0f, 451.0f}, 2, texture[11], 3.5f);
-            cond.offset = 0.36f;
-            cond.hitWindow = 0.4f;
-        }
+            StartSpy(&cond, &scene, drawings, music, &currentIndex, texture);
 
 
         if(IsKeyPressed(KEY_X))

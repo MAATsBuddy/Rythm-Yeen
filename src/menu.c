@@ -19,38 +19,51 @@ static RhythmState state = {
     .waitingBeat = -1,
     .judgedBeat = -1};
 
-static Rectangle QuitButton(void)
+static Rectangle MenuButton(int index)
 {
     Rectangle button = {0};
-    button.width = 220.0f;
+    button.width = 340.0f;
     button.height = 64.0f;
     button.x = (GetScreenWidth() - button.width) / 2.0f;
-    button.y = GetScreenHeight() * 0.72f;
+    button.y = GetScreenHeight() * 0.40f + index * (button.height + 14.0f);
     return button;
+}
+
+static void DrawMenuButton(Rectangle button, const char *label, bool hover)
+{
+    int size = 32;
+    int width = MeasureText(label, size);
+    DrawRectangleRounded(button, 0.5f, 12, hover ? ORANGE : DARKBLUE);
+    DrawText(label, (int)(button.x + (button.width - width) / 2.0f),
+             (int)(button.y + (button.height - size) / 2.0f), size, RAYWHITE);
+}
+
+static void DrawContinueHint(void)
+{
+    const char *hint = "Aperte Enter para continuar...";
+    DrawText(hint, 480, 575, 20, YELLOW);
 }
 
 void DrawMenu(void)
 {
-    Rectangle button = QuitButton();
     Vector2 mouse = GetMousePosition();
-    bool hover = CheckCollisionPointRec(mouse, button);
+    const char *labels[] = {"Café", "Trabalho", "Espião", "Quit"};
     const char *title = "Rythm Yeen";
     const char *subtitle = "vs Doggies";
-    const char *quit = "Quit";
     int titleSize = 64;
     int subtitleSize = 32;
-    int quitSize = 32;
     int titleX = (GetScreenWidth() - MeasureText(title, titleSize)) / 2;
     int subtitleX = (GetScreenWidth() - MeasureText(subtitle, subtitleSize)) / 2;
     int titleY = GetScreenHeight() / 6;
-    int quitWidth = MeasureText(quit, quitSize);
 
     ClearBackground(BLUE);
     DrawText(title, titleX, titleY, titleSize, RAYWHITE);
     DrawText(subtitle, subtitleX, titleY + 80, subtitleSize, RAYWHITE);
-    DrawRectangleRounded(button, 0.5f, 12, hover ? ORANGE : DARKBLUE);
-    DrawText(quit, (int)(button.x + (button.width - quitWidth) / 2.0f),
-             (int)(button.y + (button.height - quitSize) / 2.0f), quitSize, RAYWHITE);
+    for (int i = 0; i < 4; i++)
+    {
+        Rectangle button = MenuButton(i);
+        DrawMenuButton(button, labels[i], CheckCollisionPointRec(mouse, button));
+    }
 }
 
 void DrawCoffeeTutorial(const Conductor cond, Music music, Drawing drawings[], Texture2D texture[])
@@ -62,6 +75,7 @@ void DrawCoffeeTutorial(const Conductor cond, Music music, Drawing drawings[], T
     DrawText("Aperte Z na quarta batida para encher os copos", 10, 140, 30, RAYWHITE);
     DrawText("de café", 10, 180, 30, RAYWHITE);
     DrawText("- Wulf, sua assistente", 10, 220, 20, RAYWHITE);
+    DrawContinueHint();
 
     bool onTime = RhythmInWindow(&cond, pressBeatsCo, pressBeatCountCo);
     Color letter = RAYWHITE;
@@ -138,6 +152,7 @@ void DrawWorkTutorial(const Conductor cond, Music music, Drawing drawings[], Tex
     DrawText("Quando ouvir 3 batidas rapidas, aperte Z nas", 10, 100, 30, RAYWHITE);
     DrawText("Três batidas, ao invez de uma sim e uma não", 10, 140, 30, RAYWHITE);
     DrawText("- Wulf, sua assistente", 10, 180, 20, RAYWHITE);
+    DrawContinueHint();
 
     bool onTime = RhythmInWindow(&cond, pressBeatsWo, pressBeatCountWo);
     const char *judge = "";
@@ -201,6 +216,7 @@ void DrawSpyTutorial(const Conductor cond, Music music, Drawing drawings[], Text
     DrawText("espião a passar as informações do plano dos", 10, 100, 30, RAYWHITE);
     DrawText("Cachorrinhos, ouça e repita!", 10, 140, 30, RAYWHITE);
     DrawText("- Wulf, sua assistente", 10, 180, 20, RAYWHITE);
+    DrawContinueHint();
 
     bool onTime = RhythmInWindow(&cond, pressBeatsSp, pressBeatCountSp);
     const char *judge = "";
@@ -273,15 +289,54 @@ void DrawSpyTutorial(const Conductor cond, Music music, Drawing drawings[], Text
     }
 }
 
-void UpdateTutorial(Conductor *cond, float dt)
+void ResetTutorial(void)
 {
-    RhythmUpdate(&state, cond, pressBeatsWo, pressBeatCountWo, dt);
+    state = (RhythmState){
+        .result = RHYTHM_IDLE,
+        .resultTimer = 0,
+        .waitingBeat = -1,
+        .judgedBeat = -1};
+    PourTime = 0;
+    Triple = false;
+    for (int i = 0; i < 8; i++)
+    {
+        Barks[i] = false;
+        Hips[i] = false;
+    }
+    Barks[0] = true;
+}
+
+bool UpdateTutorial(Conductor *cond, float dt, Tutorial which)
+{
+    const int *beats = pressBeatsCo;
+    int beatCount = pressBeatCountCo;
+    if (which == TUTORIAL_WORK)
+    {
+        beats = pressBeatsWo;
+        beatCount = pressBeatCountWo;
+    }
+    else if (which == TUTORIAL_SPY)
+    {
+        beats = pressBeatsSp;
+        beatCount = pressBeatCountSp;
+    }
+    RhythmUpdate(&state, cond, beats, beatCount, dt);
+    return IsKeyPressed(KEY_ENTER);
 }
 
 MenuAction UpdateMenu(void)
 {
-    if (CheckCollisionPointRec(GetMousePosition(), QuitButton()) &&
-        IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+    if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+        return MENU_NONE;
+
+    Vector2 mouse = GetMousePosition();
+    if (CheckCollisionPointRec(mouse, MenuButton(0)))
+        return MENU_COFFEE;
+    if (CheckCollisionPointRec(mouse, MenuButton(1)))
+        return MENU_WORK;
+    if (CheckCollisionPointRec(mouse, MenuButton(2)))
+        return MENU_SPY;
+    if (CheckCollisionPointRec(mouse, MenuButton(3)))
         return MENU_QUIT;
     return MENU_NONE;
 }
