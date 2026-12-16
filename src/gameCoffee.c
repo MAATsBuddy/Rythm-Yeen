@@ -23,7 +23,7 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
 
     if (RhythmTellLit(&cond, pressBeats, pressBeatCount, 3) && cond.passUp)
     {
-        InitDrawings(drawings, (Vector2){0.0f, 300.0f}, 3, texture[2], 4.0f);
+        InitDrawings(drawings, (Vector2){10.0f, 300.0f}, 3, texture[2], 4.0f);
     }
 
     for (int i = 0; i < MAX_DRAWINGS; i++)
@@ -51,7 +51,7 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
             drawings[i].position.x += 9;
             if (drawings[i].position.x > (GetScreenWidth() + 50.0f))
                 drawings[i].active = false;
-            if (state.hitPulse && drawings[i].position.x > 500 && drawings[i].position.x < 800)
+            if (state.hitPulse && drawings[i].position.x > 480 && drawings[i].position.x < 800)
             {
                 if (state.result == RHYTHM_HIT && drawings[i].currentFrame == 0)
                     drawings[i].currentFrame = 1;
@@ -95,10 +95,15 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
         judge = "miss";
 
     if (judge[0] != '\0')
+        DrawText(judge, 550 - MeasureText(judge, 20) / 2, 160, 20, RAYWHITE);
+
+    if (judge[0] != '\0')
     {
         if(judge == "miss" || state.result == RHYTHM_OFFBEAT)
         {
             DrawText("errou", 500 - MeasureText("errou", 20) / 2, 200, 30, RED);
+            if(state.hitPulse)
+                score.currentScore -= 1;
         }
         else
         {
@@ -109,10 +114,14 @@ void DrawCoffee(const Conductor cond, Music music, Drawing drawings[], Texture2D
                 else
                     DrawText("Bom (cedo)", 500 - MeasureText("Bom (cedo)", 20) / 2, 200, 30, GREEN);
                 if(state.hitPulse)
-                    score.
+                    score.currentScore += 2;
             }
             else
+            {
                 DrawText("Perfeito", 500 - MeasureText("Perfeito", 20) / 2, 200, 30, YELLOW);
+                if(state.hitPulse)
+                    score.currentScore += 3;
+            }
         }
     }
     DrawText("Você (Z)", 440 - MeasureText("Z", 20) / 2, 460, 20, RAYWHITE);

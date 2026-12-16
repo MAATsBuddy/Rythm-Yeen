@@ -220,7 +220,7 @@ int main(void)
 
     //inicia o condutor
     Conductor cond = InitConductor(150);
-    Score score = {0}
+    Score score = {0};
     SetTargetFPS(60);
     PlayMusicStream(music[currentIndex]);
 
