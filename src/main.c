@@ -6,6 +6,7 @@
 
 #include "resource_dir.h"
 
+//cenas
 enum
 {
     SCENE_RHYTHM = 0,
@@ -18,6 +19,7 @@ enum
     SCENE_SPY = 7,
 };
 
+// Pega a música e muda para a música desejada, precisa do bpm dela e do condutor para atualizar ele
 void SwitchMusic(Music music[], int *currentIndex, int index, int bpm, Conductor *cond)
 {
     if (*currentIndex == index)
@@ -28,6 +30,8 @@ void SwitchMusic(Music music[], int *currentIndex, int index, int bpm, Conductor
     *cond = InitConductor(bpm);
 }
 
+//Desenha os sprites na tela, todos os sprites são guardados em um array de strutura Drawing (você pode ver o que tem na estrutura no main.h)
+//Ela coloca os prite no centro dele
 void DrawDrawings(Drawing drawings[])
 {
     for (int i = 0; i < MAX_DRAWINGS; i++)
@@ -42,6 +46,8 @@ void DrawDrawings(Drawing drawings[])
     }
 }
 
+
+//Coloca um sprite no array de desenhos, precisa da posição, do numero de frames, da textura e do tamanho
 void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D texture, float size)
 {
     for (int i = 0; i < MAX_DRAWINGS; i++)
@@ -61,6 +67,7 @@ void InitDrawings(Drawing drawings[], Vector2 position, int frames, Texture2D te
     }
 }
 
+//Limpa o array, usado para trocar de cena
 void ClearDrawings(Drawing drawings[])
 {
     for (int i = 0; i < MAX_DRAWINGS; i++)
@@ -69,12 +76,15 @@ void ClearDrawings(Drawing drawings[])
     }
 }
 
+//Muda entre cenas, precisa de bastante coisa mas é mais porque usa funçao de mudar a musica e limpar os desenhos
 void ChangeScene(Conductor *cond, int *scene, Drawing drawings[], Music music[], int *curIndex, int newIndex, int bpm, int newScene)
 {
     SwitchMusic(music, curIndex, newIndex, bpm, cond);
     *scene = newScene;
     ClearDrawings(drawings);
 }
+
+//Cada um desse começa uma cena diferente, é dividido em funções diferentes pq cada um precisa coloca uma quantidade diferente de sprites
 
 static void StartCoffeeTutorial(Conductor *cond, int *scene, Drawing drawings[], Music music[], int *currentIndex, Texture2D texture[])
 {
@@ -143,20 +153,27 @@ static void StartSpy(Conductor *cond, int *scene, Drawing drawings[], Music musi
     cond->hitWindow = 0.4f;
 }
 
+
+//agora sim o main
 int main(void)
 {
+    //variaveis para testar o jogo (não são usadas na versão finla)
     Vector2 cursorPosition;
     int beatStored[50];
     int lastBeatStored = 0;
 
+    //cena atual
     int scene = SCENE_MENU;
+    //configurações da janela
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
     InitWindow(800, 600, "Rythm Yeen (vs Doggies)");
     InitAudioDevice();
     SearchAndSetResourceDir("resources");
 
+    //o array que as texturas que vão serusadas para os sprites
     Texture2D texture[20];
 
+    //Todos os sprites são carregados ao iniciar o jogo, assim não precisa carregar eles no meio do jogo (é mais usado para saber que imagem esta sendo usada ao invez de performance)
     texture[0] = LoadTexture("Coffeer.png");
     texture[1] = LoadTexture("conveyor.png");
     texture[2] = LoadTexture("coffee.png");
@@ -173,6 +190,7 @@ int main(void)
     texture[13] = LoadTexture("WulfBig.png");
     texture[14] = LoadTexture("WorkoutYeenYou.png");
 
+    //Todas as musicas são carregadas no inicio do jogo (para não precisar carregar elas multiplas)
     Music music[] = {LoadMusicStream("Train.mp3"),
                      LoadMusicStream("Train2.mp3"),
                      LoadMusicStream("tutorial.mp3"),
@@ -182,11 +200,13 @@ int main(void)
                      LoadMusicStream("Tutorial2.mp3"),
                      LoadMusicStream("Tutorial3.mp3")};
 
+    //Ajusta o volume de algumas musica que ficam baixo demais
     SetMusicVolume(music[2], 1.2f);
     SetMusicVolume(music[3], 2.5f);
     SetMusicVolume(music[4], 1.2f);
     SetMusicVolume(music[6], 1.2f);
 
+    //carrega os efeitos sonoros
     Sound fxQuickPour = LoadSound("PourFast.mp3");
     Sound fxHip1 = LoadSound("HyenaLaugh1.wav");
     Sound fxHip2 = LoadSound("HyenaLaugh2.wav");
@@ -194,22 +214,28 @@ int main(void)
     Sound fxBark1 = LoadSound("bark1.wav");
     Sound fxBark2 = LoadSound("bark2.wav");
 
+    //conta quantas musicas tem no array
     int musicCount = (int)(sizeof music / sizeof music[0]);
     int currentIndex = 0;
+
+    //inicia o condutor
     Conductor cond = InitConductor(150);
     Score score = {0}
     SetTargetFPS(60);
     PlayMusicStream(music[currentIndex]);
 
+    //o array qye guarda os desenhos (max 15, pode mudar no main.h)
     Drawing drawings[MAX_DRAWINGS];
 
     ClearDrawings(drawings);
 
+    //loop principal
     while (!WindowShouldClose())
     {
-
+        //pega o tempo de frame (é pouco usado pq eu fui preguiçoso e só usava a função toda vez que precisava ao invez de usar essa variavel)
         float dt = GetFrameTime();
 
+        //se estiver na cena de menu
         if (scene == SCENE_MENU)
         {
             MenuAction action = UpdateMenu();
@@ -223,9 +249,12 @@ int main(void)
                 StartSpyTutorial(&cond, &scene, drawings, music, &currentIndex, texture);
         }
 
+        //atualiza a musica (basicamente faz ela tocar)
         UpdateMusicStream(music[currentIndex]);
+        //atualiza o condutor (basicamente faz ele calcular o tempo da musica)
         UpdateConductor(&cond, music[currentIndex]);
 
+        //outras cenas que não são a do menu ou tutorial
         if (scene == SCENE_RHYTHM)
             UpdateTest(&cond, dt);
         else if (scene == SCENE_COFFEE)
@@ -261,6 +290,8 @@ int main(void)
             if (cond.beat > 112)
                 ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
         }
+
+        //DEBUG usa ctrl + 0-7 para trocar de cena
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_ONE))
         {
             ChangeScene(&cond, &scene, drawings, music, &currentIndex, 0, 150, SCENE_MENU);
@@ -282,17 +313,19 @@ int main(void)
         if (IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_SEVEN))
             StartSpy(&cond, &scene, drawings, music, &currentIndex, texture);
 
-
+        //DEBUG usa x para testar efeito sonoro
         if(IsKeyPressed(KEY_X))
         {
             SetSoundVolume(fxHip1, 2.0f);
             PlaySound(fxHip1);
         }
 
+        //Começa a desenhar na tela (tudo até agora foi calculo)
         BeginDrawing();
 
         DrawDrawings(drawings);
 
+        //Na verdade, mesmo que isso seja para desenhar, boa parte dos minigames roda aqui
         switch (scene)
         {
         case SCENE_RHYTHM:
@@ -324,6 +357,7 @@ int main(void)
         EndDrawing();
     }
 
+    //limpa a memoria
     for (int i = 0; i < musicCount; i++)
         UnloadMusicStream(music[i]);
     for (int i = 0; i < musicCount; i++)
