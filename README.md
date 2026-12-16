@@ -1,16 +1,25 @@
 # Rythm Yeen
 
-A small rhythm game. The menu is the first screen. Ctrl+0 opens the rhythm test, and Z is the button you press on the beat.
+Ajude as hienas a se preparar para a luta contra os cachorrinhos com o poder da musica!
 
-## Where to change things
+## O que é cada coisa
 
-- `src/main.c` opens the window, plays the music, and switches scenes.
-- `src/menu.c` draws the title screen and the Quit button.
-- `src/test.c` is one rhythm game. The list at the top is the beats that expect a Z press. Beat 0 is the first beat. The three beats before each number light the warning circles.
-- `src/rhythm.c` checks whether Z landed on time. A new rhythm game should call this file instead of copying `test.c`.
-- `resources/` holds the music and pictures.
+- `src/main.c` O main, junta tudo.
+- `src/menu.c` O menu e os três tutoriais.
+- `src/test.c` lugar de teste, aperte ctrl+0 para abrir (ctrl+1 para voltar ao menu).
+- `src/rhythm.c` Onde todos os calculos de ritmo acontecem.
+- `resources/` Todas as musica e imagens.
+- `gameCoffee.c, gameWork.c, gameSpy.c` Os minigames.
 
-To add a press, put another number in `pressBeats` in `src/test.c`.
+## Controles
+
+**Z**
+
+É isso, aperte um dos três minigames e o tutorial explica como se joga
+
+## Autores
+
+Esse jogo foi feito por Matheus P. e Miguel A.
 
 ## Linux
 
@@ -49,7 +58,3 @@ cd build
 cd ..
 make
 ```
-
-## License
-
-This project started from Raylib-Quickstart by Jeffery Myers, which is marked CC0 1.0. `src/resource_dir.h` is MIT, copyright 2022 Jeffery Myers.
